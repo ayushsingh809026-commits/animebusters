@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+<title>AnimeBusters CMS — Owner Only</title>
+<meta name="description" content="AnimeBusters content management — owner only. Not linked from the public site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--red:#e11d2e;--ink:#141414;--muted:#5b5b66;--line:#e8e6e1;--bg:#ffffff;--soft:#f7f5f2}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+h1,h2,h3{font-family:'Fraunces',Georgia,serif;line-height:1.12;letter-spacing:-.01em}
+header.mast{border-bottom:3px solid #111;position:sticky;top:0;z-index:20;background:#fff}
+header.mast .wrap{max-width:1180px;margin:0 auto;padding:16px 20px 12px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.logo{font-family:'Fraunces',Georgia,serif;font-weight:900;font-size:28px;line-height:1;color:#111}
+.logo span{color:var(--red)}
+main{max-width:1180px;margin:0 auto;padding:0 20px 60px}
+section{margin-top:32px}
+.sechead{display:flex;align-items:baseline;gap:14px;border-bottom:3px solid #111;padding-bottom:10px;margin-bottom:22px;flex-wrap:wrap}
+.sechead h2{margin:0;font-size:30px}
+.sechead span{color:var(--muted);font-size:14px}
+.btn{display:inline-block;background:var(--red);color:#fff;padding:12px 20px;border-radius:999px;font-weight:700;font-size:14px;border:0;cursor:pointer;margin-top:18px}
+.btn.ghost{background:#fff;color:#111;border:1px solid #111}
+.googlebtn{width:100%;padding:12px;border:1px solid #d8d5cf;background:#fff;border-radius:999px;font:inherit;font-weight:700;cursor:pointer;display:flex;gap:10px;align-items:center;justify-content:center}
+.googlebtn:hover{border-color:var(--red)}
+.empty{color:var(--muted);padding:20px 0}
+.admintab{padding:8px 14px;border-radius:999px;border:1px solid #d8d5cf;background:#fff;font:inherit;font-weight:700;font-size:13px;cursor:pointer}
+.admintab.active{background:#111;color:#fff;border-color:#111}
+.admin-setup{background:#fff4f5;border:1px solid #f5c2c7;border-left:4px solid var(--red);border-radius:8px;padding:16px 18px;margin:16px 0;line-height:1.6}
+.admin-card{max-width:760px;background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:24px}
+.admin-card label{display:block;font-weight:700;font-size:13px;margin:14px 0 6px}
+.admin-card input,.admin-card select,.admin-card textarea{width:100%;padding:12px;border:1px solid #d8d5cf;border-radius:8px;font:inherit;font-size:15px;background:#fff}
+.admin-card textarea{min-height:90px}
+.admin-tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.admin-tools input{flex:1;min-width:200px;padding:11px 12px;border:1px solid #d8d5cf;border-radius:999px;font:inherit}
+.admin-tools select{padding:11px 12px;border:1px solid #d8d5cf;border-radius:999px;font:inherit;background:#fff}
+.admin-list{display:grid;gap:10px}
+.admin-row{display:flex;gap:14px;align-items:center;border:1px solid var(--line);border-radius:8px;padding:12px;background:#fff}
+.admin-thumb{width:96px;height:54px;flex-shrink:0;border-radius:4px;overflow:hidden;background:#111;display:flex;align-items:center;justify-content:center;color:#fff;font-size:22px}
+.admin-thumb img{width:100%;height:100%;object-fit:cover}
+.admin-row small{color:var(--muted)}
+.pill{border-radius:999px;padding:2px 9px;font-size:11px;font-weight:800;text-transform:uppercase}
+.pill.pub{background:#e6f7ec;color:#166534}.pill.draft{background:#fef3c7;color:#92400e}.pill.builtin{background:#e8eaf6;color:#3730a3}
+.admin-rowbtns{display:flex;gap:6px;flex-wrap:wrap}
+.admin-rowbtns button{border:1px solid #d8d5cf;background:#fff;border-radius:999px;padding:7px 12px;font:inherit;font-size:12px;font-weight:700;cursor:pointer}
+.admin-rowbtns button:hover{border-color:var(--red);color:var(--red)}
+.media-box{border:1px dashed #d8d5cf;border-radius:8px;padding:14px;background:#fff}
+.media-box img{max-height:220px;width:auto;border-radius:6px;margin-bottom:10px}
+.media-box input{margin-top:8px}
+.toolbar{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.toolbar button{border:1px solid #d8d5cf;background:#fff;border-radius:6px;padding:7px 11px;font:inherit;font-weight:700;cursor:pointer}
+.toolbar button:hover{border-color:var(--red)}
+.editor{min-height:260px;border:1px solid #d8d5cf;border-radius:8px;padding:16px;background:#fff;font-size:16px;line-height:1.8;outline:none}
+.editor:empty:before{content:attr(placeholder);color:#999}
+.editor h2{font-size:24px}.editor blockquote{border-left:4px solid var(--red);margin:16px 0;padding:4px 0 4px 16px;font-family:'Fraunces',Georgia,serif;font-size:22px}
+.editor img{max-width:100%;border-radius:6px}
+.videowrap{margin:22px 0}
+.videocap{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--red);margin:0 0 8px}
+
+/* --- Block editor (WordPress/Blogger-style, added 2026-11-23) --- */
+.blk-stats{display:flex;gap:14px;flex-wrap:wrap;align-items:center;font-size:13px;color:var(--muted);margin:4px 0 10px}
+.blk-stats b{color:#111}
+#eAutosave{color:#166534;font-weight:600}
+.blk-restore{background:#fffbeb;border:1px solid #f59e0b;border-radius:8px;padding:12px 14px;margin:0 0 12px;font-size:14px;display:none}
+.blk-restore button{border:1px solid #d8d5cf;background:#fff;border-radius:999px;padding:6px 12px;font:inherit;font-size:12px;font-weight:700;cursor:pointer;margin-left:8px}
+#blocks{display:grid;gap:10px}
+.blk{border:1px solid var(--line);border-radius:8px;background:#fff;padding:10px 12px;position:relative}
+.blk.dragging{opacity:.45}
+.blk.dragover{border-color:var(--red);box-shadow:0 0 0 2px #f5c2c7}
+.blk-head{display:flex;gap:6px;align-items:center;margin-bottom:8px;flex-wrap:wrap}
+.blk-drag{cursor:grab;font-weight:800;color:#999;border:0;background:none;font-size:16px;padding:2px 6px;touch-action:none}
+.blk-type{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--red)}
+.blk-tools{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
+.blk-tools button{border:1px solid #d8d5cf;background:#fff;border-radius:6px;padding:4px 9px;font:inherit;font-size:12px;font-weight:700;cursor:pointer}
+.blk-tools button:hover{border-color:var(--red);color:var(--red)}
+.blk-tools button.danger:hover{border-color:var(--red);background:#fff4f5}
+.blk-edit{outline:none;font-size:16px;line-height:1.8;min-height:28px}
+.blk-edit:empty:before{content:attr(data-ph);color:#aaa}
+/* Heading block: the <h2>/<h3> IS the editable element (not a wrapper div
+   around it) — see bug fix (a) 2026-11-24. Big click target + placeholder. */
+.blk-heading{font-size:24px;line-height:1.3;min-height:44px;margin:0;cursor:text}
+h3.blk-heading{font-size:20px}
+.blk-heading:empty:before{content:attr(data-ph);color:#aaa;font-family:'Inter',sans-serif;font-size:16px}
+.blk-edit h2,.blk h2{font-size:24px;margin:0}
+.blk-quote{font-family:'Fraunces',Georgia,serif;font-size:22px;line-height:1.4;border-left:4px solid var(--red);padding:4px 0 4px 16px;min-height:28px;outline:none}
+.blk-quote:empty:before{content:attr(data-ph);color:#aaa;font-family:'Inter',sans-serif;font-size:16px}
+.blk-list{margin:0;padding-left:22px;font-size:16px;line-height:1.8}
+.blk-list li{outline:none}
+.blk-list li:empty:before{content:'List item…';color:#aaa}
+.blk-callout{background:#f7f5f2;border-left:4px solid var(--red);border-radius:6px;padding:14px 16px}
+.blk-callout h3{margin:0 0 6px;font-size:18px}
+.blk-callout .blk-edit{font-size:15px}
+.blk-media img{max-width:100%;border-radius:6px}
+.blk-media input{width:100%;padding:9px 10px;border:1px solid #d8d5cf;border-radius:6px;font:inherit;font-size:14px;margin-top:8px}
+.blk-dims{font-size:12px;font-weight:700;margin-top:6px}
+.blk-dims.ok{color:#166534}.blk-dims.warn{color:var(--red)}
+.blk-hint{font-size:12px;color:var(--muted);margin-top:6px}
+.blk-video iframe,.blk-video video{width:100%;aspect-ratio:16/9;border:0;border-radius:6px}
+.blk-add{display:block;width:100%;border:1px dashed #d8d5cf;background:#fff;border-radius:8px;padding:9px;font:inherit;font-size:13px;font-weight:700;color:var(--muted);cursor:pointer}
+.blk-add:hover{border-color:var(--red);color:var(--red)}
+.blk-picker{display:flex;gap:6px;flex-wrap:wrap;background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:10px}
+.blk-picker button{border:1px solid #d8d5cf;background:#fff;border-radius:999px;padding:7px 13px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.blk-picker button:hover{border-color:var(--red);color:var(--red)}
+.blk-hr{border:0;border-top:2px solid #111;margin:14px 0}
+.avatar-sm{width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;flex-shrink:0}
+.comment{border:1px solid var(--line);border-radius:6px;padding:14px 16px;margin:12px 0}
+.comment b{font-size:14px}.comment small{color:var(--muted);margin-left:8px}
+.comment p{margin:8px 0 0;font-size:15px}
+.article-body{max-width:760px;margin:0 auto;font-size:18px;line-height:1.85}
+.article-body p{margin:0 0 22px}
+.article-body h2{font-size:28px;margin:34px 0 12px}
+.pull{font-family:'Fraunces',Georgia,serif;font-size:26px;line-height:1.4;border-left:4px solid var(--red);padding:6px 0 6px 20px;margin:30px 0;color:#111}
+.sourcebox{background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:16px 18px;font-size:14px;margin:30px 0}
+@media(max-width:700px){.admin-row{flex-wrap:wrap}.admin-thumb{width:100%;height:110px}}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+<header class="mast"><div class="wrap">
+<div class="logo">Anime<span>Busters</span> <small style="font-family:'Inter',sans-serif;font-size:11px;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:#5b5b66">CMS</small></div>
+<span style="margin-left:auto;display:flex;gap:8px;flex-wrap:wrap">
+<a class="btn ghost" style="margin:0" href="https://animebusters.dpdns.org/" target="_blank" rel="noopener">View live site</a>
+<button class="btn ghost" style="margin:0" id="topSignOut" onclick="signOutAdmin()" hidden>Sign out</button>
+</span>
+</div></header>
+<main id="app"><p class="empty">Loading…</p></main>
+<script>
+/* AnimeBusters CMS — standalone admin page.
+   This file is NOT linked from the public site (index.html contains no
+   reference to it, no admin UID, and no admin code at all). Keep it that
+   way: deploy this file alongside index.html, but never link it publicly.
+   Supabase URL + anon key below are the publishable keys (same as the
+   public site needs for reader auth). The real protection is Supabase
+   Auth + row-level security: only the UID below can use this dashboard,
+   and only after signing in with that account. No privileged server key here. */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const SUPABASE_URL = 'https://yvcmaswrstjsxhveevir.supabase.co';
+const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inl2Y21hc3dyc3Rqc3hodmVldmlyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU0MzgzMzAsImV4cCI6MjExMTAxNDMzMH0.5PvGDgEMdlED1vPHnSRxx6-rLwUjDGSc64ECG9amvoU';
+const SB_CONFIGURED = SUPABASE_URL && SUPABASE_URL.indexOf('YOUR_') !== 0 && SUPABASE_URL.indexOf('supabase.co') > -1 && SUPABASE_ANON_KEY && SUPABASE_ANON_KEY.indexOf('YOUR_') !== 0;
+const OWNER_ADMIN_UID = 'e26992b5-80dd-4d35-bf1e-02cb37f38ee6';
+let sb = null;
+if (SB_CONFIGURED && window.supabase) { try { sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY); } catch (e) { sb = null; } }
+let sbSession = null;
+let sbAllPosts = [];
+
+/* ---------- Built-in posts (read-only snapshot) ----------
+   GENERATED from index.html BUILTIN_POSTS + FACT_POSTS on 2026-11-24.
+   These 21 posts live in the site's code (index.html), NOT in Supabase —
+   that is why the admin used to show only the Supabase posts. This snapshot
+   lets the Posts list SHOW them (with read counts), without moving anything
+   to Supabase. Do NOT hand-edit this block: regenerate it from index.html
+   whenever the built-in posts change, then redeploy this file.
+   Reads for built-ins come from the same post_views table as Supabase posts:
+   index.html recordView() inserts post_id = the article id readers see
+   ('15', '1'..'14', 'f1'..'f6'), and get_view_counts() counts by post_id. */
+const BUILTIN_POSTS_SNAPSHOT = [{"id":21,"title":"Dark's Creators Are Back — And This Time the Monster Is a Children's Book","topic":"Movie","date":"2026-11-28","image_url":"sonnental-vicari-still.jpg","featured":true},{"id":20,"title":"The Game Awards 2026: All 6 Game of the Year Nominees — GTA 6 Leads, a 28-Year-Old Zelda Is Back, and the Race Is Wide Open","topic":"Gaming","date":"2026-11-28","image_url":"goty-tga-keyart.webp","featured":true},{"id":19,"title":"The Eminence in Shadow: Lost Echoes Hits Theatres in May 2027 — And Shadow's Homecoming Is Not What He Expected","topic":"Anime","date":"2026-11-28","image_url":"eminence-lost-echoes-poster.jpg","featured":true},{"id":18,"title":"Most Anticipated Anime of 2027: 17 Titles That Will Own the Year — And 5 That Still Have No Date","topic":"Anime","date":"2026-11-26","image_url":"one-piece.jpg","featured":true},{"id":17,"title":"Naruto Just Found Its Perfect Third Hokage — Shōgun Star Hiroyuki Sanada Is in Talks to Play Hiruzen — See the Rest of the Cast So Far","topic":"Movie","date":"2026-11-24","image_url":"https://static0.srcdn.com/wordpress/wp-content/uploads/2024/05/hiroyuki-sanada-as-toranga-in-a-scene-from-shogun-episode-10-1.jpg?w=1600&h=900&fit=crop","featured":false},{"id":16,"title":"GTA 6’s 14 Wildest Hidden Details and Easter Eggs — The Vice City Portal, the NPC Who Knows It’s a Simulation, and More","topic":"Gaming","date":"2026-11-24","image_url":"https://triipmag.com/wp-content/uploads/2026/09/gta_b.jpg","featured":true},{"id":15,"title":"Avengers: Doomsday Trailer: 12 Hidden Details You Missed — Cap’s Son Is Only the Start","topic":"Movie","date":"2026-11-24","image_url":"https://i.ytimg.com/vi/Wb8Tq_HD4E8/maxresdefault.jpg","featured":true},{"id":1,"title":"Re:ZERO Season 5 Confirmed at 10th Anniversary Event","topic":"Anime","date":"2026-11-14","image_url":"https://media.kitsu.app/anime/51183/poster_image/d25f1ccedcb8458e7fc866f02f6ea171.jpg","featured":false},{"id":2,"title":"Classroom of the Elite Season 5 Sets 2027 Premiere","topic":"Anime","date":"2026-11-22","image_url":"https://media.kitsu.app/anime/50794/poster_image/e36a10149bd88f933098e83c5c0e0181.jpg","featured":false},{"id":3,"title":"Tamon’s B-Side Season 2 Announced at F/ACE First Live","topic":"Anime","date":"2026-11-21","image_url":"https://media.kitsu.app/anime/48944/poster_image/4223765845a8be1c1471ce5f4c440244.webp","featured":false},{"id":4,"title":"Skip & Loafer Season 2 Reveals More Cast in First Promo Video","topic":"Anime","date":"2026-11-16","image_url":"https://media.kitsu.app/anime/49424/poster_image/28900b42231355349d62ed5005ac0800.jpg","featured":false},{"id":5,"title":"Witch Watch Manga Ends, Anime Season 2 to Air in 2027","topic":"Anime","date":"2026-11-15","image_url":"https://media.kitsu.app/anime/50232/poster_image/1d00a587414ca1a7394922c7b0aa7e00.jpg","featured":false},{"id":6,"title":"Sakamoto Days Season 2 Trailer Sets January 18 Debut","topic":"Anime","date":"2026-11-18","image_url":"https://media.kitsu.app/anime/50401/poster_image/41638d49b38eddcc7ad1b02acd695edb.png","featured":false},{"id":7,"title":"Spice & Wolf Season 2 to Debut in January 2027","topic":"Anime","date":"2026-11-18","image_url":"https://media.kitsu.app/anime/49221/poster_image/77a4965b766facf0dcd412b1d0333bd2.png","featured":false},{"id":8,"title":"Witch on the Holy Night Adds Premium Screenings in Japan on November 27","topic":"Anime","date":"2026-11-22","image_url":"https://media.kitsu.app/anime/45666/poster_image/2d8d309fb6a00f646502ea81c1733c6c.jpg","featured":false},{"id":9,"title":"Bride of the Barrier Master Premieres January 6 With Hour-Long Special","topic":"Anime","date":"2026-11-22","image_url":"https://media.kitsu.app/anime/50103/poster_image/52f3f1c390a1427087719df33fcd8a12.jpg","featured":false},{"id":10,"title":"Dragon Ball Super: Beerus Gets Hindi, Tamil and Telugu Dubs","topic":"Anime","date":"2026-11-17","image_url":"https://media.kitsu.app/anime/poster_images/7176/original.jpg","featured":false},{"id":11,"title":"Dragon Ball Super: Beerus English Dub Lands on Crunchyroll","topic":"Anime","date":"2026-11-12","image_url":"https://media.kitsu.app/anime/8676/poster_image/036f287f3b24ae0c1147e51e010f6e77.jpg","featured":false},{"id":12,"title":"Crunchyroll and WEBTOON Are Turning Around 15 Titles Into Anime","topic":"Anime","date":"2026-11-16","image_url":"https://media.kitsu.app/anime/50488/poster_image/a68c367bce24c4602139b8084905cfcb.jpg","featured":false},{"id":13,"title":"Black Clover Is Back — Season 2 After Five Years Away","topic":"Anime","date":"2026-11-09","image_url":"https://media.kitsu.app/anime/50024/poster_image/77599f14e5bd77288c6b9a250c556b6a.jpg","featured":false},{"id":14,"title":"10 Anime to Binge on Crunchyroll in November 2026","topic":"Anime","date":"2026-11-09","image_url":"https://media.kitsu.app/anime/45398/poster_image/cc0bbc0dd2a123fb79b041078fce6f89.jpg","featured":false},{"id":"f1","title":"One Piece Started in 1999 — and Is Still Going","topic":"Anime","date":"2026-11-23","image_url":"https://media.kitsu.app/anime/poster_images/12/original.png","featured":false},{"id":"f2","title":"Naruto Ran for 220 Episodes — Then 500 More","topic":"Anime","date":"2026-11-23","image_url":"https://media.kitsu.app/anime/11/poster_image/4512d403727b2a19a6eb7e7a959be0c3.jpg","featured":false},{"id":"f3","title":"Demon Slayer: Mugen Train Broke Box-Office Records","topic":"Anime","date":"2026-11-23","image_url":"https://media.kitsu.app/anime/45249/poster_image/2ec6301aa7db25544d2f18edd73d23fe.jpg","featured":false},{"id":"f4","title":"Spirited Away Won an Oscar","topic":"Anime","date":"2026-11-23","image_url":"https://media.kitsu.app/anime/poster_images/176/original.jpg","featured":false},{"id":"f5","title":"Dragon Ball Began as a Manga in 1984","topic":"Anime","date":"2026-11-23","image_url":"https://media.kitsu.app/anime/poster_images/199/original.jpg","featured":false},{"id":"f6","title":"Attack on Titan's Manga Ended After 139 Chapters","topic":"Anime","date":"2026-11-23","image_url":"https://media.kitsu.app/anime/poster_images/7442/original.jpg","featured":false}];
+function builtinRows(){
+  return BUILTIN_POSTS_SNAPSHOT.map(p=>({id:p.id, title:p.title, topic:p.topic, date:p.date, image_url:p.image_url, featured:!!p.featured, status:'published', excerpt:'', builtin:true}));
+}
+/* All posts for the admin list: Supabase posts + built-ins, newest first
+   (same date: Supabase first). Built-ins are read-only — no edit/delete. */
+function allAdminPosts(){
+  const sb = sbAllPosts.map(p=>({id:p.id, title:p.title, topic:topicOfPost(p), date:String(p.published_at||p.created_at||'').slice(0,10), image_url:p.image_url||'', featured:!!p.featured, status:p.status||'draft', excerpt:p.excerpt||'', builtin:false, sbId:p.id}));
+  const bi = builtinRows();
+  const all = sb.concat(bi);
+  all.sort((a,b)=>{
+    const d = String(b.date||'').localeCompare(String(a.date||''));
+    if(d) return d;
+    if(a.builtin!==b.builtin) return a.builtin?1:-1;
+    return String(a.title||'').localeCompare(String(b.title||''));
+  });
+  return all;
+}
+function adminPostRowsHtml(){
+  const q=(window._aQ||'').toLowerCase();
+  const rows = allAdminPosts().filter(p=>{
+    return (!q||(p.title+' '+(p.excerpt||'')+' '+p.topic).toLowerCase().includes(q)) && (!window._aCat||topicOfPost(p)===window._aCat) && (!window._aSt||p.status===window._aSt);
+  });
+  if(!rows.length) return '<p class="empty">No posts match \u2014 try a different search or filter.</p>';
+  return rows.map(p=>{
+    const articleUrl='https://animebusters.dpdns.org/#/article/'+(p.builtin?String(p.id):('sb-'+p.id));
+    const thumb='<a href="'+articleUrl+'" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><div class="admin-thumb">'+(p.image_url?'<img src="'+esc(p.image_url)+'" alt="">':'<span>\uD83D\uDCF0</span>')+'</div></a>';
+    const readsKey=p.builtin?String(p.id):('sb-'+p.id);
+    const meta='<small>'+esc(topicOfPost(p))+' \u00B7 '+esc(String(p.date||'').slice(0,10))+' \u00B7 <span class="pill '+(p.status==='published'?'pub':'draft')+'">'+esc(p.status)+'</span>'+(p.featured?' \u00B7 \u2605 Featured':'')+' \u00B7 \uD83D\uDC41 <span class="a-reads" data-post="'+esc(readsKey)+'">'+postViewCount(readsKey)+' reads</span></small>';
+    const titleLink='<a href="'+articleUrl+'" target="_blank" rel="noopener" style="color:inherit;text-decoration:none"><b>'+esc(p.title)+'</b></a>';
+    if(p.builtin){
+      return '<div class="admin-row">'+thumb
+        +'<div style="flex:1;min-width:0">'+titleLink+' <span class="pill builtin">Built-in</span><br>'+meta+'</div>'
+        +'<div class="admin-rowbtns"><button data-bview="'+esc(String(p.id))+'">View</button></div></div>';
+    }
+    return '<div class="admin-row">'+thumb
+      +'<div style="flex:1;min-width:0">'+titleLink+'<br>'+meta+'</div>'
+      +'<div class="admin-rowbtns"><button data-edit="'+p.id+'">Edit</button><button data-dup="'+p.id+'">Duplicate</button>'
+      +'<button data-toggle="'+p.id+'">'+(p.status==='published'?'Unpublish':'Publish')+'</button>'
+      +'<button data-view="'+p.id+'">View</button><button data-del="'+p.id+'" style="color:var(--red)">Delete</button></div></div>';
+  }).join('');
+}
+function findAdminPostByArticleId(aid){
+  aid = String(aid||'');
+  return allAdminPosts().find(p=>String(p.id)===aid || ('sb-'+String(p.id))===aid || (p.sbId && ('sb-'+String(p.sbId))===aid)) || null;
+}
+function adminCounts(){
+  const all = allAdminPosts();
+  const sbN = sbAllPosts.length, biN = BUILTIN_POSTS_SNAPSHOT.length;
+  const pub = all.filter(p=>p.status==='published').length;
+  const drafts = all.filter(p=>p.status!=='published').length;
+  const reads = all.reduce((s,p)=>s+postViewCount(p.builtin?String(p.id):('sb-'+p.id)),0);
+  return {total:all.length, sbN:sbN, biN:biN, pub:pub, drafts:drafts, reads:reads};
+}
+function adminStatsText(){
+  const c = adminCounts();
+  return c.total+' posts ('+c.sbN+' in Supabase \u00B7 '+c.biN+' built-in) \u00B7 '+c.pub+' published \u00B7 '+c.drafts+' drafts \u00B7 \uD83D\uDC41 '+c.reads+' reads \u00B7 Supabase connected';
+}
+/* Topics: a post's topic is stored in its category field. Legacy categories
+   News/Feature/Facts (and a 'Manga' tag) map to Anime/Manga as below. */
+const TOPICS=['Anime','Gaming','Comics','Manga','Movie'];
+function topicOfPost(p){
+  if(!p) return 'Anime';
+  if(p.topic && TOPICS.indexOf(p.topic)>=0) return p.topic;
+  if(p.category && TOPICS.indexOf(p.category)>=0) return p.category;
+  const tags=Array.isArray(p.tags)?p.tags:[];
+  for(const t of tags){ if(TOPICS.indexOf(t)>=0) return t; }
+  return 'Anime';
+}
+let adminComments = [], adminProfiles = [], _adminCommentsLoaded = false, _adminProfilesLoaded = false;
+let viewCounts = {};
+let _view = 'dashboard'; /* dashboard | editor | preview */
+let _editing = null;
+let previewPost = null;
+function readerUser(){ return (sbSession && sbSession.user) ? sbSession.user : null; }
+function readerInitials(name){ const p = String(name||'R').trim().split(/\s+/); return (p[0][0] + (p[1]?p[1][0]:'')).toUpperCase(); }
+function isOwnerUser(u){ u = u || readerUser(); return !!(u && u.id && String(u.id) === OWNER_ADMIN_UID); }
+function fmtDate(d){ try{ return new Date(d+'T00:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'}); }catch(e){ return d; } }
+function fmtDateTime(d){ try{ return new Date(d).toLocaleString('en-GB',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'}); }catch(e){ return String(d||''); } }
+function stripTags(s){ return String(s||'').replace(/<[^>]+>/g,' '); }
+function bodyText(p){ return stripTags(p.body || ''); }
+function bodyHtml(p){
+  const b = String(p.body || '');
+  if (/<(p|h2|h3|ul|ol|blockquote|img|iframe)[\s>]/.test(b)) return b;
+  const paras = b.split(/\n+/).filter(Boolean);
+  const mid = Math.floor(paras.length/2);
+  return paras.map((para,i)=>{
+    let h='';
+    if(i===mid) h='<blockquote class="pull">\u201C'+esc(p.excerpt||'')+'\u201D</blockquote>';
+    if(i===2) h+='<h2>Why this matters</h2>';
+    return h+'<p>'+esc(para)+'</p>';
+  }).join('');
+}
+function videoEmbed(url){
+  if(!url) return '';
+  const u=String(url).trim();
+  const cap='<p class="videocap">Watch: Official Trailer</p>';
+  let m=u.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/)([A-Za-z0-9_-]{6,})/);
+  if(m) return '<div class="videowrap">'+cap+'<div style="position:relative;padding-top:56.25%"><iframe src="https://www.youtube.com/embed/'+m[1]+'" style="position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:6px" allowfullscreen loading="lazy" title="Official trailer"></iframe></div></div>';
+  m=u.match(/vimeo\.com\/(\d+)/);
+  if(m) return '<div class="videowrap">'+cap+'<div style="position:relative;padding-top:56.25%"><iframe src="https://player.vimeo.com/video/'+m[1]+'" style="position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:6px" allowfullscreen loading="lazy" title="Official video"></iframe></div></div>';
+  if(/\.(mp4|webm|mov)(\?|$)/i.test(u)) return '<div class="videowrap"><p class="videocap">Watch: Video</p><video src="'+esc(u)+'" controls preload="metadata" style="width:100%;border-radius:6px"></video></div>';
+  return '<p style="color:var(--muted)">Video: <a href="'+esc(u)+'" target="_blank" rel="noopener" style="color:var(--red);font-weight:700">Watch the video</a></p>';
+}
+function slugify(t){ return String(t||'').toLowerCase().trim().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,80) || ('post-'+Date.now()); }
+async function uploadMedia(file, kind){
+  if(!sb || !sbSession) throw new Error('Sign in first — uploads need a connected Supabase project and an owner login.');
+  const ext=(file.name.split('.').pop()||'bin').toLowerCase().replace(/[^a-z0-9]/g,'')||'bin';
+  const path=(kind||'images')+'/'+Date.now()+'-'+Math.random().toString(36).slice(2,8)+'.'+ext;
+  const r=await sb.storage.from('media').upload(path, file, {upsert:true, contentType:file.type||undefined});
+  if(r.error) throw new Error(r.error.message);
+  const pub=sb.storage.from('media').getPublicUrl(path);
+  return pub.data.publicUrl;
+}
+async function refreshAdminPosts(){
+  if(!sb || !sbSession) { sbAllPosts=[]; return; }
+  const r=await sb.from('posts').select('*').order('created_at',{ascending:false});
+  if(!r.error) sbAllPosts=r.data||[];
+}
+function postViewCount(id){ return viewCounts[String(id)] || 0; }
+async function loadViewCounts(){
+  if(!sb) return;
+  try{
+    const r = await sb.rpc('get_view_counts');
+    if(!r.error && Array.isArray(r.data)){ viewCounts = {}; r.data.forEach(row=>{ viewCounts[String(row.post_id)] = Number(row.views) || 0; }); }
+  }catch(e){ /* table/RPC not set up yet — counts stay 0 */ }
+}
+function updateViewCountsInPlace(){
+  /* View counts arrive async; update them in place instead of re-rendering
+     the whole dashboard. A full render() here used to replace the DOM under
+     the user's cursor and swallow the first click on "+ New post" / "Edit"
+     (bug (e), 2026-11-24): mousedown on the old button, render() swaps the
+     DOM, mouseup on the new button — no click event ever fires. */
+  const st=$('#aStats');
+  if(st){ st.textContent=adminStatsText(); }
+  document.querySelectorAll('.a-reads').forEach(sp=>{ const id=sp.getAttribute('data-post'); if(id) sp.textContent=postViewCount(id)+' reads'; });
+}
+async function loadAdminComments(){
+  if(!sb || !isOwnerUser() || _adminCommentsLoaded) return; _adminCommentsLoaded = true;
+  const r = await sb.from('comments').select('id,post_id,user_id,author_name,body,created_at,hidden').order('created_at', {ascending:false}).limit(200);
+  if(!r.error) adminComments = r.data || [];
+  if(_view === 'dashboard' && window._aTab === 'comments') render();
+}
+async function loadAdminProfiles(){
+  if(!sb || !isOwnerUser() || _adminProfilesLoaded) return; _adminProfilesLoaded = true;
+  const r = await sb.from('profiles').select('id,display_name,email,created_at').order('created_at', {ascending:false}).limit(200);
+  if(!r.error) adminProfiles = r.data || [];
+  if(_view === 'dashboard' && window._aTab === 'readers') render();
+}
+
+/* ---------- Login / dashboard ---------- */
+function adminSetupHtml(){
+  return '<div class="admin-setup"><b>Supabase not connected yet.</b><br>'
+  +'This page needs a free Supabase project before it can publish. This takes about 5 minutes, once: '
+  +'create a project at supabase.com, run the SQL in <code>SUPABASE_SETUP.md</code> (table <code>posts</code> + Storage bucket <code>media</code>), '
+  +'create one login user in Authentication, then paste the Project URL and anon key into the two <code>SUPABASE_URL</code> / <code>SUPABASE_ANON_KEY</code> values at the top of the script in this file and redeploy. '
+  +'Until then, nothing here will pretend to publish.</div>';
+}
+function adminLoginHtml(){
+  return '<section><div class="sechead"><h2>Sign in</h2><span>AnimeBusters CMS — owner only</span></div>'
+  +(SB_CONFIGURED?'':'<div style="margin-bottom:16px">'+adminSetupHtml()+'</div>')
+  +'<div class="admin-card"><h3 style="margin-top:0">Sign in</h3>'
+  +'<p style="color:var(--muted)">Sign in to continue. There is no public signup here.</p>'
+  +'<button class="googlebtn" id="aGoogleBtn" type="button">G &nbsp;Sign in with Google</button>'
+  +'<p style="text-align:center;color:var(--muted);font-size:12px;margin:12px 0 0">Or sign in with email:</p>'
+  +'<label>Email</label><input id="aEmail" type="email" placeholder="you@example.com" autocomplete="username">'
+  +'<label>Password</label><input id="aPass" type="password" placeholder="Your password" autocomplete="current-password">'
+  +'<div id="aLoginErr" style="color:var(--red);font-weight:700;margin-top:10px"></div>'
+  +'<button class="btn" id="aLoginBtn">Sign in</button></div></section>';
+}
+function adminDashHtml(){
+  const _ac=adminCounts();
+  const tab = window._aTab || 'posts';
+  let out = '<section><div class="sechead"><h2>Posts</h2><span>AnimeBusters CMS</span></div>'
+  +'<div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:16px">'
+  +'<button class="btn" id="aNewBtn" style="margin:0">+ New post</button>'
+  +'<button class="btn ghost" id="aRefreshBtn" style="margin:0">Refresh</button>'
+  +'<span id="aStats" style="color:var(--muted);font-size:13px;margin-left:auto">'+adminStatsText()+'</span></div>'
+  +'<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px"><button class="admintab '+(tab==='posts'?'active':'')+'" data-atab="posts">Posts</button><button class="admintab '+(tab==='comments'?'active':'')+'" data-atab="comments">Comments ('+adminComments.length+')</button><button class="admintab '+(tab==='readers'?'active':'')+'" data-atab="readers">Readers ('+adminProfiles.length+')</button></div>';
+  if(tab === 'comments'){
+    out += '<div class="admin-list">' + (adminComments.map(c=>{
+      const post = findAdminPostByArticleId(c.post_id);
+      return '<div class="admin-row"><div class="admin-thumb"><span>\uD83D\uDCAC</span></div><div style="flex:1;min-width:0"><b>'+esc(c.author_name||'Reader')+'</b> <small>on ' + esc(post ? post.title : c.post_id) + ' \u00B7 ' + esc(fmtDateTime(c.created_at)) + (c.hidden ? ' \u00B7 <span class="pill draft">hidden</span>' : '') + '</small><p style="margin:6px 0 0">'+esc(c.body)+'</p></div><div class="admin-rowbtns"><button data-chide="'+c.id+'">'+(c.hidden?'Unhide':'Hide')+'</button><button data-cdel="'+c.id+'" style="color:var(--red)">Delete</button></div></div>';
+    }).join('') || '<p class="empty">No comments yet.</p>') + '</div><p style="color:var(--muted);font-size:13px">Hiding a comment removes it from the article for visitors; deleting removes it permanently. Never show a reader password here — passwords are stored by Supabase Auth and are never visible.</p>';
+  } else if(tab === 'readers'){
+    out += '<div class="admin-list">' + (adminProfiles.map(rd=>{
+      const n = adminComments.filter(c=>String(c.user_id)===String(rd.id)).length;
+      return '<div class="admin-row"><span class="avatar-sm">'+esc(readerInitials(rd.display_name||'R'))+'</span><div style="flex:1;min-width:0"><b>'+esc(rd.display_name||'Reader')+'</b><br><small>'+esc(rd.email||'')+' \u00B7 Joined ' + esc(rd.created_at ? fmtDate(String(rd.created_at).slice(0,10)) : '—') + ' \u00B7 ' + n + ' comment(s)</small></div></div>';
+    }).join('') || '<p class="empty">No reader profiles yet — readers appear here after they sign up. Passwords are never shown.</p>') + '</div><p style="color:var(--muted);font-size:13px">Read-only list. This comes from the <code>profiles</code> table, filled in when a reader signs up / signs in.</p>';
+  } else {
+    out += '<div class="admin-tools"><input id="aSearch" placeholder="Search posts\u2026" value="'+esc(window._aQ||'')+'">'
+    +'<select id="aCatF"><option value="">All topics</option>'+TOPICS.map(c=>'<option '+(window._aCat===c?'selected':'')+'>'+c+'</option>').join('')+'</select>'
+    +'<select id="aStatusF"><option value="">All statuses</option><option '+(window._aSt==='published'?'selected':'')+'>published</option><option '+(window._aSt==='draft'?'selected':'')+'>draft</option></select></div>'
+    +'<div class="admin-list">'+adminPostRowsHtml()
+    +'</div><p style="color:var(--muted);font-size:13px">New posts you publish here are stored in Supabase and appear on the live site instantly, for every visitor \u2014 no redeploy. Posts marked <span class="pill builtin">Built-in</span> live in the site\u2019s code, not Supabase \u2014 they are listed here read-only, with their read counts, and cannot be edited or deleted from this panel.</p>';
+  }
+  return out + '</section>';
+}
+function editorHtml(p){
+  p=p||{title:'',slug:'',category:'News',excerpt:'',body:'',image_url:'',video_url:'',tags:[],source:'',source_name:'',author:'AnimeBusters Team',published_at:new Date().toISOString().slice(0,10),status:'draft',featured:false};
+  const tags=Array.isArray(p.tags)?p.tags.join(', '):(p.tags||'');
+  return '<section><div class="sechead"><h2>'+(p.id?'Edit post':'New post')+'</h2><span>Write, add media, preview, publish</span></div>'
+  +'<div class="admin-card"><div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">'
+  +'<button class="btn" id="eSavePub" style="margin:0">Publish</button><button class="btn ghost" id="eSaveDraft" style="margin:0">Save draft</button>'
+  +'<button class="btn ghost" id="ePreview" style="margin:0">Preview</button><button class="btn ghost" id="eBack" style="margin:0">\u2190 Back to dashboard</button>'
+  +'<span id="eStatus" style="margin-left:auto;color:var(--muted);font-size:13px"></span></div>'
+  +'<label>Headline *</label><input id="eTitle" value="'+esc(p.title)+'" placeholder="e.g. Re:ZERO Season 5 Announced">'
+  +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px"><div><label>Slug (URL name)</label><input id="eSlug" value="'+esc(p.slug||'')+'" placeholder="auto from title"></div>'
+  +'<div><label>Topic</label><select id="eCat">'+TOPICS.map(c=>'<option '+(topicOfPost(p)===c?'selected':'')+'>'+c+'</option>').join('')+'</select></div></div>'
+  +'<label>Short excerpt (1\u20132 lines)</label><textarea id="eExcerpt" style="min-height:70px">'+esc(p.excerpt||'')+'</textarea>'
+  +'<label>Featured image</label>'
+  +'<div class="media-box"><div id="eImgPrev">'+(p.image_url?'<img src="'+esc(p.image_url)+'" alt="Featured image preview">':'<span style="color:var(--muted)">No image yet \u2014 upload one, or paste an image URL below.</span>')+'</div>'
+  +'<input id="eImgFile" type="file" accept="image/*"><input id="eImgUrl" placeholder="Or paste an image URL: https://\u2026" value="'+esc(p.image_url||'')+'">'
+  +'<small style="color:var(--muted)">Uploads go to Supabase Storage (bucket <code>media</code>). If Supabase is not connected, use an image URL instead \u2014 uploads will not pretend to work.</small></div>'
+  +'<label>Video \u2014 embed an official trailer (recommended)</label>'
+  +'<div class="media-box"><input id="eVidUrl" placeholder="Paste a YouTube / Vimeo URL \u2014 e.g. the official trailer on the studio\u2019s channel" value="'+esc(p.video_url||'')+'">'
+  +'<small style="color:var(--muted)">How CBR / Sportskeeda-style blogs do it: embed the official YouTube trailer, don\u2019t upload it yourself. Embedding costs no storage or bandwidth, loads fast, and the studio\u2019s channel gets the views. Uploading a full trailer yourself eats storage, is slow and expensive, and risks a copyright takedown. Trailers and official videos only \u2014 never anime episodes or pirated streams.</small>'
+  +'<label style="margin-top:10px">Your own clip only (optional, secondary)</label><input id="eVidFile" type="file" accept="video/*">'
+  +'<small style="color:var(--muted)">Upload a short clip you made yourself to Supabase Storage. Do not upload trailers or episodes you don\u2019t own.</small></div>'
+  +'<label>Article body *</label>'
+  +'<label>Article body * — blocks (add, drag, reorder, any order)</label>'
+  +'<div class="blk-stats"><span id="eWordCount"></span><span id="eAutosave"></span></div>'
+  +'<div class="blk-restore" id="eRestore"><b>An autosaved draft was found for this post.</b><button type="button" id="eRestoreYes">Restore it</button><button type="button" id="eRestoreNo">Discard</button></div>'
+  +'<div class="toolbar"><button type="button" data-cmd="bold"><b>B</b></button><button type="button" data-cmd="italic"><i>I</i></button><button type="button" data-cmd="createLink">Link</button><span style="font-size:12px;color:var(--muted);align-self:center">Select text inside a paragraph, heading or quote block, then use B / I / Link.</span></div>'
+  +'<div id="blocks"></div>'
+  +'<p class="blk-hint">Each block is its own unit — paragraph, heading, image, video, quote, list, divider or a “Why this matters” box. Drag a block by its handle, or use the ↑ ↓ buttons, to move it anywhere. Images inside the story should be different from the Featured image above and from each other.</p>'
+  +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px"><div><label>Tags (comma separated)</label><input id="eTags" value="'+esc(tags)+'" placeholder="Re:ZERO, Season 5, Isekai"></div>'
+  +'<div><label>Publish date</label><input id="eDate" type="date" value="'+esc(String(p.published_at||'').slice(0,10)||new Date().toISOString().slice(0,10))+'"></div></div>'
+  +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px"><div><label>Source link</label><input id="eSource" value="'+esc(p.source||'')+'" placeholder="https://www.animenewsnetwork.com/news/\u2026"></div>'
+  +'<div><label>Source name</label><input id="eSourceName" value="'+esc(p.source_name||'')+'" placeholder="Anime News Network"></div></div>'
+  +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px"><div><label>Author</label><input id="eAuthor" value="'+esc(p.author||'AnimeBusters Team')+'"></div>'
+  +'<div><label>Status</label><select id="eStatusSel"><option value="draft" '+(p.status!=='published'?'selected':'')+'>Draft</option><option value="published" '+(p.status==='published'?'selected':'')+'>Published</option></select></div></div>'
+  +'<label style="display:flex;gap:8px;align-items:center;font-weight:600"><input type="checkbox" id="eFeatured" '+(p.featured?'checked':'')+' style="width:auto"> Feature as Top Story on the homepage</label>'
+  +'<div id="eErr" style="color:var(--red);font-weight:700;margin-top:10px"></div></div></section>';
+}
+function previewHtml(p){
+  return '<section><div class="sechead"><h2>Preview</h2><span>How this post will look</span></div>'
+  +'<button class="btn ghost" id="pBack" style="margin:0 0 18px">\u2190 Back to editor</button>'
+  +'<article><span style="font-size:12px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--red)">'+esc(topicOfPost(p))+'</span><h1 style="font-size:42px;margin:12px 0">'+esc(p.title)+'</h1>'
+  +'<p style="font-size:20px;line-height:1.55;color:#333;max-width:820px">'+esc(p.excerpt)+'</p>'
+  +(p.image_url?'<img src="'+esc(p.image_url)+'" alt="" style="width:100%;border-radius:6px">':'')
+  +videoEmbed(p.video_url||'')
+  +'<div class="article-body" style="margin-top:28px">'+bodyHtml(p)+'</div></article></section>';
+}
+
+/* ================= BLOCK EDITOR (added 2026-11-23) =================
+   WordPress / Blogger-style dynamic editor. Blocks live only in this
+   admin file; they serialize to plain HTML into the SAME `body` column
+   the public site already renders (bodyHtml returns HTML bodies as-is),
+   so NO index.html change is needed. No new Supabase column is used:
+   in-article images/video live inside the body HTML itself. */
+const BLOCK_TYPES=[
+  {t:'paragraph',label:'¶ Paragraph'},
+  {t:'heading',label:'H2 Heading'},
+  {t:'image',label:'🖼 Image'},
+  {t:'video',label:'▶ Video'},
+  {t:'quote',label:'❝ Quote'},
+  {t:'list',label:'• List'},
+  {t:'divider',label:'— Divider'},
+  {t:'callout',label:'★ Why this matters'}
+];
+let _blocks=[]; let _pickerAt=null; let _dragIdx=null; let _autosaveTimer=null;
+let _editorDraft=null; /* snapshot of the in-progress editor, taken when going to Preview — restored on "Back to editor" (bug (d), 2026-11-24) */
+function draftKeyFor(p){ return (p&&p.id)?('id:'+p.id):'new'; }
+function newBlock(type){
+  if(type==='heading') return {type:'heading',html:'',level:2};
+  if(type==='image') return {type:'image',src:'',caption:'',width:0,height:0};
+  if(type==='video') return {type:'video',url:''};
+  if(type==='quote') return {type:'quote',html:''};
+  if(type==='list') return {type:'list',items:['','']};
+  if(type==='divider') return {type:'divider'};
+  if(type==='callout') return {type:'callout',html:''};
+  return {type:'paragraph',html:''};
+}
+function blkLabel(t){ const f=BLOCK_TYPES.find(x=>x.t===t); return f?f.label:t; }
+function cleanHtml(s){
+  return String(s||'').replace(/<script[\s\S]*?<\/script>/gi,'').replace(/<style[\s\S]*?<\/style>/gi,'')
+    .replace(/\son\w+="[^"]*"/gi,'').replace(/\son\w+='[^']*'/gi,'');
+}
+function blocksToHtml(){
+  return _blocks.map(b=>{
+    if(b.type==='paragraph') return '<p>'+cleanHtml(b.html||'')+'</p>';
+    if(b.type==='heading'){ const tag=(b.level===3?'h3':'h2'); return '<'+tag+'>'+cleanHtml(b.html||'').replace(/<[^>]+>/g,'')+'</'+tag+'>'; }
+    if(b.type==='quote') return '<blockquote class="pull">'+cleanHtml(b.html||'')+'</blockquote>';
+    if(b.type==='list'){ const items=(b.items||[]).filter(x=>String(x).replace(/<[^>]+>/g,'').trim()); if(!items.length) return ''; return '<ul>'+items.map(x=>'<li>'+cleanHtml(x)+'</li>').join('')+'</ul>'; }
+    if(b.type==='image'){ if(!b.src) return ''; const cap=String(b.caption||'').trim(); return '<figure class="inline-figure"><img src="'+esc(b.src)+'" alt="'+esc(cap)+'">'+(cap?'<figcaption>'+esc(cap)+'</figcaption>':'')+'</figure>'; }
+    if(b.type==='video') return b.url?videoEmbed(b.url):'';
+    if(b.type==='divider') return '<hr>';
+    if(b.type==='callout') return '<div style="background:#f7f5f2;border-left:4px solid #e11d2e;padding:18px 20px;margin:28px 0;border-radius:6px"><h2 style="font-size:22px;margin:0 0 8px">Why this matters</h2><p style="margin:0">'+cleanHtml(b.html||'')+'</p></div>';
+    return '';
+  }).filter(Boolean).join('\n');
+}
+function parseBodyToBlocks(body){
+  const b=String(body||'');
+  if(!b.trim()) return [newBlock('paragraph')];
+  if(!/<[a-z][\s>]/.test(b)) return b.split(/\n\s*\n|\n+/).filter(x=>x.trim()).map(x=>({type:'paragraph',html:esc(x.trim())}));
+  const tmp=document.createElement('div'); tmp.innerHTML=b;
+  const out=[];
+  const imgBlock=(img,cap)=>({type:'image',src:img.getAttribute('src')||'',caption:cap||img.getAttribute('alt')||'',width:0,height:0});
+  const vidFromSrc=s=>{ s=String(s||''); let m=s.match(/youtube\.com\/embed\/([A-Za-z0-9_-]+)/); if(m) return 'https://www.youtube.com/watch?v='+m[1]; m=s.match(/player\.vimeo\.com\/video\/(\d+)/); if(m) return 'https://vimeo.com/'+m[1]; return s; };
+  Array.from(tmp.childNodes).forEach(node=>{
+    if(node.nodeType===3){ const t=node.textContent.trim(); if(t) out.push({type:'paragraph',html:esc(t)}); return; }
+    if(node.nodeType!==1) return;
+    const tag=node.tagName;
+    if(tag==='P'){
+      const imgs=node.querySelectorAll('img');
+      if(imgs.length){ imgs.forEach(im=>out.push(imgBlock(im,''))); const txt=node.textContent.trim(); if(txt && !node.querySelector('iframe')) out.push({type:'paragraph',html:node.innerHTML}); return; }
+      if(node.querySelector('iframe')){ const f=node.querySelector('iframe'); out.push({type:'video',url:vidFromSrc(f.getAttribute('src'))}); return; }
+      if(node.innerHTML.trim()) out.push({type:'paragraph',html:node.innerHTML});
+    }
+    else if(tag==='H2'||tag==='H3') out.push({type:'heading',html:node.textContent,level:(tag==='H3'?3:2)});
+    else if(tag==='BLOCKQUOTE') out.push({type:'quote',html:node.innerHTML});
+    else if(tag==='UL'||tag==='OL') out.push({type:'list',items:Array.from(node.querySelectorAll('li')).map(li=>li.innerHTML)});
+    else if(tag==='FIGURE'){ const im=node.querySelector('img'); if(im){ const fc=node.querySelector('figcaption'); out.push(imgBlock(im,fc?fc.textContent:'')); } }
+    else if(tag==='IMG') out.push(imgBlock(node,''));
+    else if(tag==='HR') out.push({type:'divider'});
+    else if(tag==='DIV'&&node.className.indexOf('videowrap')>=0){ const f=node.querySelector('iframe'); const v=node.querySelector('video'); out.push({type:'video',url:f?vidFromSrc(f.getAttribute('src')):(v?v.getAttribute('src'):'')}); }
+    else if(tag==='DIV'&&/Why this matters/i.test(node.textContent)){ out.push({type:'callout',html:Array.from(node.querySelectorAll('p')).map(p=>p.innerHTML).join(' ')||node.textContent}); }
+    else if(tag==='DIV'){ const ps=node.querySelectorAll('p'); if(ps.length) ps.forEach(p=>{ if(p.innerHTML.trim()) out.push({type:'paragraph',html:p.innerHTML}); }); else if(node.textContent.trim()) out.push({type:'paragraph',html:node.innerHTML}); }
+    else if(tag==='IFRAME') out.push({type:'video',url:vidFromSrc(node.getAttribute('src'))});
+    else if(tag==='VIDEO') out.push({type:'video',url:node.getAttribute('src')||''});
+    else if(node.textContent.trim()) out.push({type:'paragraph',html:node.innerHTML});
+  });
+  return out.length?out:[newBlock('paragraph')];
+}
+function blockToolsHtml(i){
+  const _b=_blocks[i];
+  const _label=(_b.type==='heading')?('H'+(_b.level||2)+' Heading'):blkLabel(_b.type);
+  const _hlevel=(_b.type==='heading')?'<button type="button" data-act="hlevel" data-bi="'+i+'" title="Switch heading level (H2 / H3)">H'+(_b.level||2)+' → H'+((_b.level||2)===3?2:3)+'</button>':'';
+  return '<div class="blk-head"><span class="blk-drag" title="Drag to reorder" draggable="true" data-drag="'+i+'">⠿</span><span class="blk-type">'+_label+'</span><span class="blk-tools">'
+  +_hlevel
+  +'<button type="button" data-act="up" data-bi="'+i+'" title="Move up">↑</button>'
+  +'<button type="button" data-act="down" data-bi="'+i+'" title="Move down">↓</button>'
+  +'<button type="button" data-act="dup" data-bi="'+i+'" title="Duplicate">⧉ Duplicate</button>'
+  +'<button type="button" class="danger" data-act="del" data-bi="'+i+'" title="Delete">✕ Delete</button></span></div>';
+}
+function blockInnerHtml(b,i){
+  if(b.type==='paragraph') return '<div class="blk-edit" contenteditable="true" data-bi="'+i+'" data-ph="Write a paragraph…">'+(b.html||'')+'</div>';
+  /* Heading: the <h2>/<h3> IS the editable element (bug fix (a), 2026-11-24).
+     The old markup wrapped an <h2> inside a contenteditable <div>, so typing
+     fired input events with the inner <h2> as e.target and the save branch
+     (which checked for class "blk-edit" on the target) never matched — the
+     text showed on screen but never entered editor state, so any re-render
+     wiped it and Preview showed an empty heading. */
+  if(b.type==='heading'){ const _tag=(b.level===3?'h3':'h2'); return '<'+_tag+' class="blk-edit blk-heading" contenteditable="true" data-bi="'+i+'" data-ph="Heading…">'+(b.html||'')+'</'+_tag+'>'; }
+  if(b.type==='quote') return '<div class="blk-quote" contenteditable="true" data-bi="'+i+'" data-ph="A line worth pulling out…">'+(b.html||'')+'</div>';
+  if(b.type==='list') return '<ul class="blk-list">'+(b.items||['']).map((it,j)=>'<li contenteditable="true" data-bi="'+i+'" data-li="'+j+'">'+(it||'')+'</li>').join('')+'</ul>';
+  if(b.type==='callout') return '<div class="blk-callout"><h3>Why this matters</h3><div class="blk-edit" contenteditable="true" data-bi="'+i+'" data-ph="Why should a reader care? One or two lines…">'+(b.html||'')+'</div></div>';
+  if(b.type==='divider') return '<hr class="blk-hr">';
+  if(b.type==='image'){
+    const dims=b.width?('<div class="blk-dims '+(b.width>=1200?'ok':'warn')+'">'+b.width+' × '+b.height+(b.width>=1200?' ✓ wide enough':' — ⚠ under 1200px wide, use a wider image if one exists')+'</div>'):'';
+    return '<div class="blk-media">'+(b.src?'<img src="'+esc(b.src)+'" alt="">':'<span style="color:var(--muted)">No image yet — upload one or paste a URL.</span>')+dims
+    +'<input type="file" accept="image/*" class="blk-file" data-bi="'+i+'">'
+    +'<input class="blk-url" data-bi="'+i+'" placeholder="Or paste an image URL: https://…" value="'+esc(b.src||'')+'">'
+    +'<input class="blk-cap" data-bi="'+i+'" placeholder="Caption (optional)" value="'+esc(b.caption||'')+'">'
+    +'<div class="blk-hint">Use a different image from the Featured image and from other images in this post. Wide images (16:9-ish) fill the frame best — tall posters get cropped.</div></div>';
+  }
+  if(b.type==='video'){
+    return '<div class="blk-media"><input class="blk-vurl" data-bi="'+i+'" placeholder="Paste a YouTube / Vimeo URL — the official trailer" value="'+esc(b.url||'')+'">'
+    +'<div class="blk-video" style="margin-top:8px">'+(b.url?videoEmbed(b.url):'<span style="color:var(--muted)">Video preview will appear here.</span>')+'</div>'
+    +'<div class="blk-hint">Embed the official trailer — don’t upload a full trailer yourself.</div></div>';
+  }
+  return '';
+}
+function renderBlocks(){
+  const wrap=$('#blocks'); if(!wrap) return;
+  let h='';
+  _blocks.forEach((b,i)=>{
+    h+='<div class="blk" data-bi="'+i+'" draggable="false">'+blockToolsHtml(i)+blockInnerHtml(b,i)+'</div>';
+    h+='<button type="button" class="blk-add" data-act="add" data-bi="'+i+'">+ Add block here</button>';
+    if(_pickerAt===i) h+='<div class="blk-picker">'+BLOCK_TYPES.map(t=>'<button type="button" data-act="type" data-bi="'+i+'" data-type="'+t.t+'">'+t.label+'</button>').join('')+'</div>';
+  });
+  if(_pickerAt===-1) h+='<div class="blk-picker">'+BLOCK_TYPES.map(t=>'<button type="button" data-act="type" data-bi="-1" data-type="'+t.t+'">'+t.label+'</button>').join('')+'</div>';
+  h+='<button type="button" class="blk-add" data-act="add" data-bi="'+(_blocks.length-1)+'">+ Add block</button>';
+  wrap.innerHTML=h;
+  updateBlockStats();
+}
+function moveBlock(i,dir){ const j=i+dir; if(j<0||j>=_blocks.length) return; const t=_blocks[i]; _blocks[i]=_blocks[j]; _blocks[j]=t; _pickerAt=null; renderBlocks(); scheduleAutosave(); }
+function addBlockAt(type,afterIdx){ _blocks.splice(afterIdx+1,0,newBlock(type)); _pickerAt=null; renderBlocks(); scheduleAutosave(); const el=document.querySelector('.blk[data-bi="'+(afterIdx+1)+'"] .blk-edit, .blk[data-bi="'+(afterIdx+1)+'"] .blk-quote'); if(el) el.focus(); }
+function updateBlockStats(){
+  const el=$('#eWordCount'); if(!el) return;
+  /* Count words in EVERY text block — paragraph, heading, quote, list and
+     "Why this matters". Image / video / divider blocks carry no text.
+     (Heading words were missing only because heading text never reached
+     state — bug (a); once saved, they count here.) */
+  const txt=_blocks.map(b=>{ if(b.type==='list') return (b.items||[]).join(' '); if(b.type==='image'||b.type==='video'||b.type==='divider') return ''; return b.html||''; }).join(' ');
+  const words=stripTags(txt).trim().split(/\s+/).filter(Boolean).length;
+  el.innerHTML='<b>'+words+'</b> words · ~<b>'+Math.max(1,Math.round(words/200))+' min</b> read · <b>'+_blocks.length+'</b> blocks';
+}
+function autosaveKey(){ return 'ab-draft-'+((_editing&&_editing.id)?_editing.id:'new'); }
+function scheduleAutosave(){ clearTimeout(_autosaveTimer); _autosaveTimer=setTimeout(doAutosave,800); }
+function doAutosave(){
+  try{
+    const d=collectEditor();
+    localStorage.setItem(autosaveKey(), JSON.stringify({savedAt:new Date().toISOString(), data:d, blocks:_blocks}));
+    const el=$('#eAutosave'); if(el) el.textContent='Draft autosaved '+new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
+  }catch(e){ /* storage full/blocked — saving still works via Publish */ }
+}
+function checkBlockImgDims(b){
+  if(!b.src) return;
+  const im=new Image();
+  im.onload=()=>{ b.width=im.naturalWidth; b.height=im.naturalHeight; const wrap=document.querySelector('.blk[data-bi="'+_blocks.indexOf(b)+'"] .blk-dims'); if(wrap){ wrap.className='blk-dims '+(b.width>=1200?'ok':'warn'); wrap.textContent=b.width+' × '+b.height+(b.width>=1200?' ✓ wide enough':' — ⚠ under 1200px wide, use a wider image if one exists'); } updateBlockStats(); };
+  im.onerror=()=>{ const wrap=document.querySelector('.blk[data-bi="'+_blocks.indexOf(b)+'"] .blk-dims'); if(wrap){ wrap.className='blk-dims warn'; wrap.textContent='⚠ Image could not be loaded — check the URL.'; } };
+  im.src=b.src;
+}
+function focusEditableEnd(ed){ ed.focus(); try{ const r=document.createRange(); r.selectNodeContents(ed); r.collapse(false); const s=window.getSelection(); s.removeAllRanges(); s.addRange(r); }catch(e){} }
+function initBlockEditor(p){
+  _blocks=parseBodyToBlocks(p?p.body:'');
+  _pickerAt=null;
+  renderBlocks();
+  _blocks.forEach(b=>{ if(b.type==='image'&&b.src) checkBlockImgDims(b); });
+  const draftRaw=localStorage.getItem(autosaveKey());
+  if(draftRaw){
+    try{
+      const d=JSON.parse(draftRaw);
+      if(d && d.data && d.data.title!==undefined){
+        const rb=$('#eRestore'); if(rb){ rb.style.display='block';
+          $('#eRestoreYes').onclick=()=>{ const dd=d.data; ['eTitle','eSlug','eExcerpt','eImgUrl','eVidUrl','eTags','eDate','eSource','eSourceName','eAuthor'].forEach(id=>{ const el=document.getElementById(id); if(el) el.value=dd[{eTitle:'title',eSlug:'slug',eExcerpt:'excerpt',eImgUrl:'image_url',eVidUrl:'video_url',eTags:'tags',eDate:'published_at',eSource:'source',eSourceName:'source_name',eAuthor:'author'}[id]]||''; });
+            if(dd.tags) $('#eTags').value=Array.isArray(dd.tags)?dd.tags.join(', '):dd.tags;
+            if(dd.category) $('#eCat').value=dd.category; if(dd.status) $('#eStatusSel').value=dd.status; if(dd.featured!==undefined) $('#eFeatured').checked=!!dd.featured;
+            _blocks=Array.isArray(d.blocks)&&d.blocks.length?d.blocks:parseBodyToBlocks(dd.body||''); renderBlocks(); rb.style.display='none'; $('#eAutosave').textContent='Autosaved draft restored ('+new Date(d.savedAt).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})+')'; };
+          $('#eRestoreNo').onclick=()=>{ try{localStorage.removeItem(autosaveKey());}catch(e){} rb.style.display='none'; };
+        }
+      }
+    }catch(e){ /* corrupt draft — ignore */ }
+  }
+  const wrap=$('#blocks'); if(!wrap) return;
+  wrap.addEventListener('click',e=>{
+    const btn=e.target.closest('[data-act]'); if(!btn) return;
+    const i=parseInt(btn.dataset.bi,10); const act=btn.dataset.act;
+    if(act==='add'){ _pickerAt=i; renderBlocks(); return; }
+    if(act==='type'){ addBlockAt(btn.dataset.type, i); return; }
+    if(act==='hlevel'){ const hb=_blocks[i]; if(hb&&hb.type==='heading'){ hb.level=(hb.level===3?2:3); renderBlocks(); scheduleAutosave(); } return; }
+    if(act==='up') moveBlock(i,-1);
+    if(act==='down') moveBlock(i,1);
+    if(act==='dup'){ _blocks.splice(i+1,0,JSON.parse(JSON.stringify(_blocks[i]))); renderBlocks(); scheduleAutosave(); }
+    if(act==='del'){ if(_blocks.length>1){ _blocks.splice(i,1); } else { _blocks[0]=newBlock('paragraph'); } renderBlocks(); scheduleAutosave(); }
+  });
+  wrap.addEventListener('input',e=>{
+    const t=e.target; const bi=t.closest('[data-bi]'); if(!bi) return;
+    const i=parseInt(bi.dataset.bi,10); const b=_blocks[i]; if(!b) return;
+    if(t.classList.contains('blk-cap')){ b.caption=t.value; scheduleAutosave(); return; }
+    if(t.classList.contains('blk-url')){ b.src=t.value.trim(); scheduleAutosave(); return; }
+    if(t.classList.contains('blk-vurl')){ b.url=t.value.trim(); scheduleAutosave(); return; }
+    if(t.tagName==='LI'){ const li=parseInt(t.dataset.li,10); b.items[li]=t.innerHTML; scheduleAutosave(); return; }
+    /* Editable text (paragraph / heading / quote / callout): save from the
+       editable element itself, found with closest() — NOT from e.target.
+       Typing inside a nested node used to make e.target the inner node, so
+       the old class check never matched and heading text was never saved
+       (bug (a), 2026-11-24). Headings store plain text (serialization
+       strips tags from headings anyway). */
+    const edEl=t.closest?t.closest('.blk-edit,.blk-quote'):null;
+    if(edEl){
+      if(b.type==='heading') b.html=edEl.textContent;
+      else b.html=edEl.innerHTML;
+      updateBlockStats(); scheduleAutosave();
+    }
+  });
+  /* Click anywhere in a block (not on a control) focuses its editable area —
+     an empty heading used to be a thin, unclickable line (bug (c), 2026-11-24).
+     Clicks directly on text still place the caret normally (the browser
+     handles those; this handler only fires for the block's padding/gaps). */
+  wrap.addEventListener('click',e=>{
+    if(e.target.closest('button,input,select,textarea,a,[contenteditable],.blk-head')) return;
+    const blk=e.target.closest('.blk'); if(!blk) return;
+    const ed=blk.querySelector('.blk-edit,.blk-quote'); if(ed) focusEditableEnd(ed);
+  });
+  /* Keep empty editables truly empty (browsers insert a lone <br>), so the
+     placeholder text shows again after the text is deleted. */
+  wrap.addEventListener('focusout',e=>{
+    const ed=e.target.closest?e.target.closest('.blk-edit,.blk-quote'):null;
+    if(ed && ed.innerHTML.replace(/<br\s*\/?>/gi,'').trim()==='') ed.innerHTML='';
+  });
+  wrap.addEventListener('change',e=>{
+    const t=e.target; const bi=t.closest('[data-bi]'); if(!bi) return;
+    const i=parseInt(bi.dataset.bi,10); const b=_blocks[i]; if(!b) return;
+    if(t.classList.contains('blk-url')){ b.src=t.value.trim(); renderBlocks(); if(b.src) checkBlockImgDims(b); scheduleAutosave(); }
+    if(t.classList.contains('blk-vurl')){ b.url=t.value.trim(); renderBlocks(); scheduleAutosave(); }
+    if(t.classList.contains('blk-file')){
+      const f=t.files&&t.files[0]; if(!f) return;
+      (async()=>{ try{ const url=await uploadMedia(f,'images'); b.src=url; b.caption=b.caption||''; renderBlocks(); checkBlockImgDims(b); scheduleAutosave(); }catch(err){ alert('Image upload failed: '+err.message+' — you can still paste an image URL.'); } })();
+    }
+  });
+  wrap.addEventListener('keydown',e=>{
+    if(e.key==='Enter' && e.target.tagName==='LI' && !e.shiftKey){
+      e.preventDefault();
+      const li=parseInt(e.target.dataset.li,10); const i=parseInt(e.target.closest('[data-bi]').dataset.bi,10);
+      _blocks[i].items.splice(li+1,0,''); renderBlocks();
+      const els=document.querySelectorAll('.blk[data-bi="'+i+'"] li'); if(els[li+1]) els[li+1].focus();
+    }
+  });
+  wrap.addEventListener('dragstart',e=>{ const h=e.target.closest('.blk-drag'); if(!h) return; _dragIdx=parseInt(h.dataset.drag,10); e.dataTransfer.effectAllowed='move'; try{ e.dataTransfer.setData('text/plain',String(_dragIdx)); }catch(err){} const blk=h.closest('.blk'); if(blk) blk.classList.add('dragging'); });
+  wrap.addEventListener('dragend',()=>{ _dragIdx=null; document.querySelectorAll('.blk.dragging,.blk.dragover').forEach(x=>x.classList.remove('dragging','dragover')); });
+  wrap.addEventListener('dragover',e=>{ const blk=e.target.closest('.blk'); if(!blk||_dragIdx===null) return; e.preventDefault(); blk.classList.add('dragover'); });
+  wrap.addEventListener('dragleave',e=>{ const blk=e.target.closest('.blk'); if(blk) blk.classList.remove('dragover'); });
+  wrap.addEventListener('drop',e=>{
+    const blk=e.target.closest('.blk'); if(!blk||_dragIdx===null) return; e.preventDefault();
+    const to=parseInt(blk.dataset.bi,10); const item=_blocks.splice(_dragIdx,1)[0]; _blocks.splice(to,0,item);
+    _dragIdx=null; renderBlocks(); scheduleAutosave();
+  });
+  ['eTitle','eExcerpt','eSlug','eTags','eSource','eSourceName','eAuthor','eDate','eImgUrl','eVidUrl'].forEach(id=>{ const el=document.getElementById(id); if(el) el.addEventListener('input',scheduleAutosave); });
+  const cat=document.getElementById('eCat'); if(cat) cat.addEventListener('change',scheduleAutosave);
+  const st=document.getElementById('eStatusSel'); if(st) st.addEventListener('change',scheduleAutosave);
+  const ft=document.getElementById('eFeatured'); if(ft) ft.addEventListener('change',scheduleAutosave);
+}
+/* ================= END BLOCK EDITOR ================= */
+
+function collectEditor(){
+  /* Body now comes from the block editor — same payload shape as before. */
+  const body=blocksToHtml();
+  return { title:$('#eTitle').value.trim(), slug:slugify($('#eSlug').value.trim()||$('#eTitle').value.trim()),
+    category:$('#eCat').value, excerpt:$('#eExcerpt').value.trim(), body:body,
+    image_url:$('#eImgUrl').value.trim(), video_url:$('#eVidUrl').value.trim(),
+    tags:$('#eTags').value.split(',').map(s=>s.trim()).filter(Boolean),
+    source:$('#eSource').value.trim(), source_name:$('#eSourceName').value.trim(),
+    author:$('#eAuthor').value.trim()||'AnimeBusters Team',
+    published_at:$('#eDate').value||new Date().toISOString().slice(0,10),
+    status:$('#eStatusSel').value, featured:$('#eFeatured').checked };
+}
+async function saveEditorPost(id, statusOverride){
+  const d=collectEditor();
+  if(!d.title||!stripTags(d.body).trim()){ $('#eErr').textContent='Please add a headline and article body first.'; return null; }
+  if(statusOverride) d.status=statusOverride;
+  if(!sb){ $('#eErr').textContent='Supabase is not connected yet. Your draft is still in this form; nothing was published.'; return null; }
+  $('#eStatus').textContent='Saving\u2026';
+  const payload={title:d.title,slug:d.slug,category:d.category,excerpt:d.excerpt,body:d.body,image_url:d.image_url||null,video_url:d.video_url||null,tags:d.tags,source:d.source||null,source_name:d.source_name||null,author:d.author,published_at:d.published_at,status:d.status,featured:d.featured,updated_at:new Date().toISOString()};
+  let r;
+  if(id) r=await sb.from('posts').update(payload).eq('id',id).select().single();
+  else r=await sb.from('posts').insert({...payload,created_at:new Date().toISOString()}).select().single();
+  if(r.error){ $('#eErr').textContent='Could not save: '+r.error.message; $('#eStatus').textContent=''; return null; }
+  $('#eStatus').textContent=d.status==='published'?'Published \u2014 live on the site now.':'Saved as draft.';
+  try{ localStorage.removeItem('ab-draft-'+(id||'new')); }catch(e){}
+  await refreshAdminPosts();
+  return r.data;
+}
+
+function bindEditor(p){
+  document.querySelectorAll('.toolbar button[data-cmd]').forEach(b=>b.onclick=()=>{
+    const c=b.dataset.cmd;
+    if(c==='createLink'){ const u=prompt('Link URL:','https://'); if(u) document.execCommand('createLink',false,u); return; }
+    document.execCommand(c,false,null);
+  });
+  initBlockEditor(p);
+  /* Returning from Preview must restore the exact in-progress editor state
+     (bug (d), 2026-11-24). initBlockEditor re-parses from the saved post
+     body, which would discard edits made before Preview — the snapshot
+     taken when Preview was opened is the source of truth here. The
+     autosaved-draft banner stays as a safety net for other cases, but it is
+     hidden here because the snapshot already restored the same content. */
+  if(_editorDraft && _editorDraft.key===draftKeyFor(p)){
+    const dd=_editorDraft.data;
+    const _set=(id,v)=>{ const _el=document.getElementById(id); if(_el) _el.value=(v==null?'':v); };
+    _set('eTitle',dd.title); _set('eSlug',dd.slug); _set('eExcerpt',dd.excerpt);
+    _set('eImgUrl',dd.image_url); _set('eVidUrl',dd.video_url);
+    _set('eTags',Array.isArray(dd.tags)?dd.tags.join(', '):(dd.tags||''));
+    _set('eDate',dd.published_at); _set('eSource',dd.source); _set('eSourceName',dd.source_name); _set('eAuthor',dd.author);
+    const _cat=document.getElementById('eCat'); if(_cat) _cat.value=dd.category;
+    const _st=document.getElementById('eStatusSel'); if(_st) _st.value=dd.status;
+    const _ft=document.getElementById('eFeatured'); if(_ft) _ft.checked=!!dd.featured;
+    const _prev=document.getElementById('eImgPrev'); if(_prev) _prev.innerHTML=dd.image_url?'<img src="'+esc(dd.image_url)+'" alt="Featured image preview">':'<span style="color:var(--muted)">No image yet \u2014 upload one, or paste an image URL below.</span>';
+    if(Array.isArray(_editorDraft.blocks)&&_editorDraft.blocks.length) _blocks=_editorDraft.blocks;
+    renderBlocks();
+    const _rb=document.getElementById('eRestore'); if(_rb) _rb.style.display='none';
+    _editorDraft=null;
+  }
+  $('#eImgFile').onchange=async e=>{ const f=e.target.files[0]; if(!f) return; try{ $('#eStatus').textContent='Uploading image\u2026'; const url=await uploadMedia(f,'images'); $('#eImgUrl').value=url; $('#eImgPrev').innerHTML='<img src="'+esc(url)+'" alt="Featured image preview">'; $('#eStatus').textContent='Image uploaded.'; }catch(err){ $('#eErr').textContent='Image upload failed: '+err.message+' \u2014 you can still paste an image URL above.'; $('#eStatus').textContent=''; } };
+  $('#eImgUrl').oninput=e=>{ const u=e.target.value.trim(); $('#eImgPrev').innerHTML=u?'<img src="'+esc(u)+'" alt="Featured image preview">':'<span style="color:var(--muted)">No image yet.</span>'; };
+  $('#eVidFile').onchange=async e=>{ const f=e.target.files[0]; if(!f) return; try{ $('#eStatus').textContent='Uploading video\u2026'; const url=await uploadMedia(f,'videos'); $('#eVidUrl').value=url; $('#eStatus').textContent='Video uploaded.'; }catch(err){ $('#eErr').textContent='Video upload failed: '+err.message+' \u2014 you can still paste a YouTube / Vimeo link above.'; $('#eStatus').textContent=''; } };
+  $('#eSavePub').onclick=async()=>{ const r=await saveEditorPost(p?p.id:null,'published'); if(r){ _editorDraft=null; _view='dashboard'; _editing=null; render(); } };
+  $('#eSaveDraft').onclick=async()=>{ const r=await saveEditorPost(p?p.id:null,'draft'); if(r){ _editorDraft=null; _view='dashboard'; _editing=null; render(); } };
+  $('#ePreview').onclick=()=>{ const d=collectEditor(); _editorDraft={key:draftKeyFor(p),data:d,blocks:JSON.parse(JSON.stringify(_blocks))}; previewPost={id:'preview',title:d.title,category:d.category,excerpt:d.excerpt,body:d.body,image_url:d.image_url,video_url:d.video_url,tags:d.tags,source:d.source,sourceName:d.source_name,author:d.author,date:d.published_at,featured:d.featured}; _view='preview'; render(); };
+  $('#eBack').onclick=()=>{ _editorDraft=null; _view='dashboard'; _editing=null; render(); };
+}
+async function signOutAdmin(){ if(sb) await sb.auth.signOut(); sbSession=null; sbAllPosts=[]; _view='dashboard'; render(); }
+async function doGoogleAuth(){
+  if(!sb || !SB_CONFIGURED){ const el=$('#aLoginErr'); if(el) el.textContent='Google sign-in is not set up yet — Supabase is not connected.'; return; }
+  const r = await sb.auth.signInWithOAuth({provider:'google', options:{redirectTo: location.origin + '/ab-cms-9271.html'}});
+  if(r.error){ const el=$('#aLoginErr'); if(el) el.textContent='Google sign-in failed: ' + r.error.message; }
+}
+function render(){
+  const app=$('#app');
+  const topBtn=$('#topSignOut'); if(topBtn) topBtn.hidden = !sbSession;
+  if(!sbSession){ app.innerHTML=adminLoginHtml(); bindLogin(); window.scrollTo({top:0}); return; }
+  if(!isOwnerUser()){
+    app.innerHTML='<section><div class="sechead"><h2>No access</h2><span>Owner only</span></div>'
+    +'<div class="admin-setup"><b>You do not have access to this page.</b><br>Reader accounts can comment and like — they cannot write, edit or delete posts.</div>'
+    +'<button class="btn" onclick="signOutAdmin()">Sign out</button></section>';
+    return;
+  }
+  if(_view==='editor'){ app.innerHTML=editorHtml(_editing); bindEditor(_editing); window.scrollTo({top:0}); return; }
+  if(_view==='preview'){ app.innerHTML=previewHtml(previewPost||_editing||{title:'',category:'News',excerpt:'',body:''}); const b=$('#pBack'); if(b) b.onclick=()=>{ _view='editor'; render(); }; window.scrollTo({top:0}); return; }
+  app.innerHTML=adminDashHtml(); bindDashboard(); window.scrollTo({top:0});
+}
+function bindLogin(){
+  const loginBtn=$('#aLoginBtn');
+  if(loginBtn) loginBtn.onclick=async()=>{
+    if(!sb){ $('#aLoginErr').textContent='Supabase is not connected yet.'; return; }
+    const r=await sb.auth.signInWithPassword({email:$('#aEmail').value.trim(),password:$('#aPass').value});
+    if(r.error){ $('#aLoginErr').textContent=r.error.message; return; }
+    sbSession=r.data.session; await refreshAdminPosts(); await loadViewCounts(); render();
+  };
+  const g=$('#aGoogleBtn'); if(g) g.onclick=doGoogleAuth;
+}
+function bindDashboard(){
+  document.querySelectorAll('[data-atab]').forEach(b=>b.onclick=()=>{ window._aTab=b.dataset.atab; if(window._aTab==='comments') loadAdminComments(); if(window._aTab==='readers') loadAdminProfiles(); render(); });
+  document.querySelectorAll('[data-chide]').forEach(b=>b.onclick=async()=>{ const c=adminComments.find(x=>String(x.id)===b.dataset.chide); if(!c||!sb) return; const r=await sb.from('comments').update({hidden:!c.hidden}).eq('id',c.id); if(!r.error){ _adminCommentsLoaded=false; await loadAdminComments(); render(); } else alert('Failed: '+r.error.message); });
+  document.querySelectorAll('[data-cdel]').forEach(b=>b.onclick=async()=>{ if(!confirm('Delete this comment? This cannot be undone.')) return; if(!sb) return; const r=await sb.from('comments').delete().eq('id',b.dataset.cdel); if(!r.error){ _adminCommentsLoaded=false; await loadAdminComments(); render(); } else alert('Delete failed: '+r.error.message); });
+  if(window._aTab==='comments') loadAdminComments();
+  if(window._aTab==='readers') loadAdminProfiles();
+  const nb=$('#aNewBtn'); if(nb) nb.onclick=()=>{ _editing=null; _view='editor'; render(); };
+  const rb=$('#aRefreshBtn'); if(rb) rb.onclick=async()=>{ await refreshAdminPosts(); await loadViewCounts(); render(); };
+  loadViewCounts().then(()=>{ if(_view==='dashboard') updateViewCountsInPlace(); });
+  const sq=$('#aSearch'); if(sq) sq.oninput=e=>{ window._aQ=e.target.value; render(); const nq=$('#aSearch'); if(nq){ nq.focus(); try{ nq.setSelectionRange(nq.value.length,nq.value.length); }catch(_){} } };
+  const cf=$('#aCatF'); if(cf) cf.onchange=e=>{ window._aCat=e.target.value; render(); };
+  const sf=$('#aStatusF'); if(sf) sf.onchange=e=>{ window._aSt=e.target.value; render(); };
+  document.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>{ const p=sbAllPosts.find(x=>String(x.id)===b.dataset.edit); _editing=p; _view='editor'; render(); });
+  document.querySelectorAll('[data-dup]').forEach(b=>b.onclick=async()=>{ const p=sbAllPosts.find(x=>String(x.id)===b.dataset.dup); if(!p||!sb) return; const copy={...p}; delete copy.id; delete copy.created_at; copy.title=p.title+' (copy)'; copy.slug=slugify(copy.title); copy.status='draft'; const r=await sb.from('posts').insert(copy).select().single(); if(!r.error){ await refreshAdminPosts(); render(); } else alert('Duplicate failed: '+r.error.message); });
+  document.querySelectorAll('[data-toggle]').forEach(b=>b.onclick=async()=>{ const p=sbAllPosts.find(x=>String(x.id)===b.dataset.toggle); if(!p||!sb) return; const r=await sb.from('posts').update({status:p.status==='published'?'draft':'published'}).eq('id',p.id); if(!r.error){ await refreshAdminPosts(); render(); } });
+  document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{ window.open('https://animebusters.dpdns.org/#/article/sb-'+b.dataset.view, '_blank', 'noopener'); });
+  document.querySelectorAll('[data-bview]').forEach(b=>b.onclick=()=>{ window.open('https://animebusters.dpdns.org/#/article/'+b.dataset.bview, '_blank', 'noopener'); });
+  document.querySelectorAll('[data-del]').forEach(b=>b.onclick=async()=>{ if(!confirm('Delete this post? This cannot be undone.')) return; if(!sb) return; const r=await sb.from('posts').delete().eq('id',b.dataset.del); if(!r.error){ await refreshAdminPosts(); render(); } else alert('Delete failed: '+r.error.message); });
+}
+/* Supabase picks the session up from the #access_token=... hash Supabase
+   appends on a Google return to this page (redirectTo above). getSession
+   below runs after that, then render() shows the dashboard for the owner.
+   Auth-state changes only re-render when the signed-in user actually
+   changes: a token refresh used to re-render the whole page and could
+   swallow a click the same way bug (e) did (see updateViewCountsInPlace). */
+let _lastAuthUid = null;
+if (sb) { sb.auth.getSession().then(async r=>{ sbSession=r.data.session||null; _lastAuthUid=(sbSession&&sbSession.user)?sbSession.user.id:null; if(sbSession){ await refreshAdminPosts(); await loadViewCounts(); } render(); }); sb.auth.onAuthStateChange(async (_ev,s)=>{ const _uid=(s&&s.user)?s.user.id:null; const _changed=(_uid!==_lastAuthUid); _lastAuthUid=_uid; sbSession=s; if(s&&_changed){ await refreshAdminPosts(); await loadViewCounts(); } if(_changed) render(); }); }
+else { render(); }
+</script>
+</body>
+</html>
