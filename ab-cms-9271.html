@@ -185,7 +185,7 @@ function adminPostRowsHtml(){
   });
   if(!rows.length) return '<p class="empty">No posts match \u2014 try a different search or filter.</p>';
   return rows.map(p=>{
-    const articleUrl='https://animebusters.dpdns.org/#/article/'+(p.builtin?String(p.id):('sb-'+p.id));
+    const articleUrl='https://animebusters.dpdns.org/article/'+(p.builtin?String(p.id):('sb-'+p.id))+'/';
     const thumb='<a href="'+articleUrl+'" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><div class="admin-thumb">'+(p.image_url?'<img src="'+esc(p.image_url)+'" alt="">':'<span>\uD83D\uDCF0</span>')+'</div></a>';
     const readsKey=p.builtin?String(p.id):('sb-'+p.id);
     const meta='<small>'+esc(topicOfPost(p))+' \u00B7 '+esc(String(p.date||'').slice(0,10))+' \u00B7 <span class="pill '+(p.status==='published'?'pub':'draft')+'">'+esc(p.status)+'</span>'+(p.featured?' \u00B7 \u2605 Featured':'')+' \u00B7 \uD83D\uDC41 <span class="a-reads" data-post="'+esc(readsKey)+'">'+postViewCount(readsKey)+' reads</span></small>';
@@ -778,8 +778,8 @@ function bindDashboard(){
   document.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>{ const p=sbAllPosts.find(x=>String(x.id)===b.dataset.edit); _editing=p; _view='editor'; render(); });
   document.querySelectorAll('[data-dup]').forEach(b=>b.onclick=async()=>{ const p=sbAllPosts.find(x=>String(x.id)===b.dataset.dup); if(!p||!sb) return; const copy={...p}; delete copy.id; delete copy.created_at; copy.title=p.title+' (copy)'; copy.slug=slugify(copy.title); copy.status='draft'; const r=await sb.from('posts').insert(copy).select().single(); if(!r.error){ await refreshAdminPosts(); render(); } else alert('Duplicate failed: '+r.error.message); });
   document.querySelectorAll('[data-toggle]').forEach(b=>b.onclick=async()=>{ const p=sbAllPosts.find(x=>String(x.id)===b.dataset.toggle); if(!p||!sb) return; const r=await sb.from('posts').update({status:p.status==='published'?'draft':'published'}).eq('id',p.id); if(!r.error){ await refreshAdminPosts(); render(); } });
-  document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{ window.open('https://animebusters.dpdns.org/#/article/sb-'+b.dataset.view, '_blank', 'noopener'); });
-  document.querySelectorAll('[data-bview]').forEach(b=>b.onclick=()=>{ window.open('https://animebusters.dpdns.org/#/article/'+b.dataset.bview, '_blank', 'noopener'); });
+  document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{ window.open('https://animebusters.dpdns.org/article/sb-'+b.dataset.view+'/', '_blank', 'noopener'); });
+  document.querySelectorAll('[data-bview]').forEach(b=>b.onclick=()=>{ window.open('https://animebusters.dpdns.org/article/'+b.dataset.bview+'/', '_blank', 'noopener'); });
   document.querySelectorAll('[data-del]').forEach(b=>b.onclick=async()=>{ if(!confirm('Delete this post? This cannot be undone.')) return; if(!sb) return; const r=await sb.from('posts').delete().eq('id',b.dataset.del); if(!r.error){ await refreshAdminPosts(); render(); } else alert('Delete failed: '+r.error.message); });
 }
 /* Supabase picks the session up from the #access_token=... hash Supabase

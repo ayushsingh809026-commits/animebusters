@@ -843,7 +843,7 @@ function cardHtml(p){
  <div class="cbody"><span class="kicker">${esc(topicOf(p))}</span><h3>${esc(p.title)}</h3><p>${esc(p.excerpt)}</p>
  <div class="cmeta"><span>${fmtDate(p.date)} · ${readTime(p.body)}</span><span><b>♥ ${likeCount(p.id)}</b> · 💬 ${c}</span></div></div></article>`;
 }
-function bindCards(root){root.querySelectorAll('.card').forEach(c=>{c.onclick=()=>location.hash='#/article/'+c.dataset.id;c.onkeydown=e=>{if(e.key==='Enter')location.hash='#/article/'+c.dataset.id;};});}
+function bindCards(root){root.querySelectorAll('.card').forEach(c=>{c.onclick=()=>location.href='/article/'+c.dataset.id+'/';c.onkeydown=e=>{if(e.key==='Enter')location.href='/article/'+c.dataset.id+'/';};});}
 function homeHtml(){
  const news=POSTS.filter(p=>p.category==='News'||TOPICS.indexOf(p.category)>=0);
  const feats=POSTS.filter(p=>p.category==='Feature');
@@ -853,7 +853,7 @@ function homeHtml(){
  const shownFeats=feats.filter(match);
  const top=(typeof topPost==='function'?topPost():POSTS[0]);
  return `
- <div class="hero" id="hero"><div>${imgTag(postImg(top),'Top story',top.imgPos)}</div><div class="htxt"><span class="kicker" style="color:#ff8fa3">★ Top Story · ${esc(topicLabel(top))}</span><h1>${esc(top.title)}</h1><p>${esc(top.excerpt)}</p><div class="meta">${fmtDate(top.date)} · ${readTime(top.body)} · AnimeBusters Team</div><button class="btn" onclick="event.stopPropagation();location.hash='#/article/${top.id}'">Read the full story →</button></div></div>
+ <div class="hero" id="hero"><div>${imgTag(postImg(top),'Top story',top.imgPos)}</div><div class="htxt"><span class="kicker" style="color:#ff8fa3">★ Top Story · ${esc(topicLabel(top))}</span><h1>${esc(top.title)}</h1><p>${esc(top.excerpt)}</p><div class="meta">${fmtDate(top.date)} · ${readTime(top.body)} · AnimeBusters Team</div><button class="btn" onclick="event.stopPropagation();location.href='/article/${top.id}/'">Read the full story →</button></div></div>
  <section><div class="sechead"><h2>Latest News</h2><span>All the latest anime news, in one place</span></div>
  <div class="filters">${['All','Anime','Gaming','Comics','Manga','Movie'].map(f=>`<button data-f="${f}" class="${curFilter===f?'active':''}">${f}</button>`).join('')}</div>
  ${q?`<p style="color:var(--muted)">Search results for “${esc(curQuery)}” — ${shownNews.length+shownFeats.length} article(s) found. <button class="share" onclick="clearSearch()">Clear search</button></p>`:''}
@@ -922,7 +922,7 @@ function render(){
  if(h==='#/write'){app.innerHTML=writeHtml();bindWrite();window.scrollTo({top:0});return;}
  if(h==='#/about'){app.innerHTML=aboutHtml();window.scrollTo({top:0});return;}
  app.innerHTML=homeHtml();bindCards(app);
- const hero=$('#hero'); if(hero) hero.onclick=e=>{if(e.target.closest('button'))return;location.hash='#/article/'+POSTS[0].id;};
+ const hero=$('#hero'); if(hero) hero.onclick=e=>{if(e.target.closest('button'))return;location.href='/article/'+POSTS[0].id+'/';};
  document.querySelectorAll('.filters button').forEach(b=>b.onclick=()=>{curFilter=b.dataset.f;render();});
  window.scrollTo({top:0});
 }
@@ -1099,7 +1099,7 @@ function carImg(p,eager){
 function carouselHtml(){
   const slides=carouselSlides();
   if(!slides.length) return '';
-  const track=slides.map((p,i)=>'<a class="cslide" href="#/article/'+esc(String(p.id))+'" aria-roledescription="slide" aria-label="'+(i+1)+' of '+slides.length+': '+esc(p.title)+'">'
+  const track=slides.map((p,i)=>'<a class="cslide" href="/article/'+esc(String(p.id))+'/" aria-roledescription="slide" aria-label="'+(i+1)+' of '+slides.length+': '+esc(p.title)+'">'
     +carImg(p,i===0)
     +'<span class="cshade" aria-hidden="true"></span>'
     +'<span class="ctxt"><span class="kicker" style="color:#ff8fa3">\u2605 Trending \u00B7 '+esc(topicLabel(p))+'</span><h1>'+esc(p.title)+'</h1><p>'+esc(p.excerpt)+'</p><span class="meta">'+fmtDate(postDate(p))+' \u00B7 '+readTime(bodyText(p))+' \u00B7 '+esc(postAuthor(p))+'</span><br><span class="btn">Read the full story \u2192</span></span></a>').join('');
@@ -1229,7 +1229,7 @@ async function loadMyComments(){
   box.innerHTML = rows.map(c=>{
     const post = POSTS.find(x=>String(x.id)===String(c.post_id));
     return '<div class="comment"><b>' + esc(post ? post.title : ('Article ' + c.post_id)) + '</b><small>' + esc(fmtDateTime(c.created_at)) + (c.hidden ? ' · hidden' : '') + '</small><p>' + esc(c.body) + '</p>'
-    + '<button onclick="location.hash=\'#/article/' + esc(String(c.post_id)) + '\'">View article</button> '
+    + '<button onclick="location.href=\'/article/' + esc(String(c.post_id)) + '/\'">View article</button> '
     + '<button onclick="editSbComment(\'' + esc(String(c.id)) + '\',\'' + esc(String(c.post_id)) + '\', ' + JSON.stringify(c.body).replace(/"/g,'&quot;') + ')">Edit</button> '
     + '<button onclick="deleteSbComment(\'' + esc(String(c.id)) + '\',\'' + esc(String(c.post_id)) + '\')">Delete</button></div>';
   }).join('');
