@@ -1187,22 +1187,22 @@ function trendingPosts(){
    joins the rotation automatically. Fact cards are never slides.
    CAROUSEL_FALLBACK covers the Supabase Naruto post when Supabase
    has not loaded yet (offline / slow), so the carousel still shows
-   all three trending stories. */
+   all ten trending stories. */
 const CAROUSEL_FALLBACK=[
  {id:'sb-21a45314-5fdf-40cd-a2fb-1390279d0ce8',title:'Naruto Just Beat Luffy. Yes, Really.',category:'News',topic:'Anime',date:'2026-11-23',excerpt:'Death Battle finally settled it \u2014 Naruto vs Luffy, episode 214. Here\u2019s who won, how it happened, and where to watch it.',image_url:'https://i.ytimg.com/vi/gAlBLoPni_A/hq720.jpg',hero_url:'https://i.ytimg.com/vi/gAlBLoPni_A/hq720.jpg',body:'Death Battle finally settled it \u2014 Naruto vs Luffy, episode 214. Here\u2019s who won, how it happened, and where to watch it.',featured:false}
 ];
 function carouselSlides(){
   const seen={}; const slides=[];
   const byDateDesc=(a,b)=>String(postDate(b)).localeCompare(String(postDate(a)));
-  POSTS.filter(p=>p.featured).slice().sort(byDateDesc).forEach(p=>{ if(slides.length<3){ slides.push(p); seen[String(p.id)]=1; } });
+  POSTS.filter(p=>p.featured).slice().sort(byDateDesc).forEach(p=>{ if(slides.length<10){ slides.push(p); seen[String(p.id)]=1; } });
   /* Fill pool = live articles + fallback anchors (e.g. the Supabase
      Naruto post) when the live copy has not loaded yet. Fallbacks are
      deduplicated by id, so the real post wins when Supabase is up. */
   const pool=POSTS.filter(p=>p.category!=='Fact' && !seen[String(p.id)]);
   CAROUSEL_FALLBACK.forEach(f=>{ if(!seen[String(f.id)] && !pool.some(p=>String(p.id)===String(f.id))) pool.push(f); });
   pool.sort((a,b)=>byDateDesc(a,b)||(likeCount(String(b.id))-likeCount(String(a.id))));
-  pool.forEach(p=>{ if(slides.length<3){ slides.push(p); seen[String(p.id)]=1; } });
-  return slides.slice(0,3);
+  pool.forEach(p=>{ if(slides.length<10){ slides.push(p); seen[String(p.id)]=1; } });
+  return slides.slice(0,10);
 }
 function carImg(p,eager){
   return '<img src="'+esc(postHeroImg(p))+'" alt="'+esc(p.title)+'" loading="'+(eager?'eager':'lazy')+'" style="object-position:'+esc(p.heroPos||p.imgPos||'center 30%')+'" onerror="this.style.display=\'none\'">';
