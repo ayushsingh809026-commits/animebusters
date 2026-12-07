@@ -24,8 +24,31 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>/* Theme before first paint: saved choice wins, else the OS preference. */try{var _t=localStorage.getItem('ab-theme');if(_t==='dark'||(!_t&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)){document.documentElement.setAttribute('data-theme','dark');}}catch(e){}</script>
 <style>
 :root{--red:#e11d2e;--ink:#141414;--muted:#5b5b66;--line:#e8e6e1;--bg:#ffffff;--soft:#f7f5f2;--gold:#b7791f}
+/* ===== Dark mode =====
+   Theme is driven by CSS variables: [data-theme="dark"] flips the palette
+   and overrides the few rules that use hardcoded light colours. The red
+   accent stays the same in both themes. Saved choice lives in localStorage
+   (ab-theme); with no saved choice the OS preference wins. */
+[data-theme="dark"]{--red:#ff4d5e;--ink:#f0eeea;--muted:#a9a7ae;--line:#2b2b31;--bg:#141416;--soft:#1d1d21;--gold:#d19a2e}
+[data-theme="dark"] header.mast{background:var(--bg);border-bottom-color:var(--ink)}
+[data-theme="dark"] .logo,[data-theme="dark"] nav.mainnav button,[data-theme="dark"] .byline b,[data-theme="dark"] .pull{color:var(--ink)}
+[data-theme="dark"] .searchbox input,[data-theme="dark"] .comments input,[data-theme="dark"] .comments textarea,[data-theme="dark"] .postform input,[data-theme="dark"] .postform select,[data-theme="dark"] .postform textarea,[data-theme="dark"] .authmodal input,[data-theme="dark"] .acct-card input{background:#1d1d21;color:var(--ink);border-color:var(--line)}
+[data-theme="dark"] .card,[data-theme="dark"] .authmodal,[data-theme="dark"] .authmenu,[data-theme="dark"] .authuser,[data-theme="dark"] .authbtn,[data-theme="dark"] .googlebtn,[data-theme="dark"] .filters button,[data-theme="dark"] .like,[data-theme="dark"] .share,[data-theme="dark"] .btn.ghost,[data-theme="dark"] .authmodal .tabs button{background:var(--soft);color:var(--ink);border-color:var(--line)}
+[data-theme="dark"] .filters button.active,[data-theme="dark"] .authmodal .tabs button.active{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+[data-theme="dark"] .sechead{border-bottom-color:var(--ink)}
+[data-theme="dark"] .comments{border-top-color:var(--ink)}
+[data-theme="dark"] footer{border-top-color:var(--ink)}
+[data-theme="dark"] .tags span{background:var(--soft)}
+[data-theme="dark"] .setup-note{background:#2a1a1c;border-color:#5c2e33}
+/* ===== Reading progress bar + theme toggle + share links ===== */
+#readProgress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--red);z-index:200;display:none}
+.theme-toggle{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:8px 12px;font:inherit;font-weight:700;font-size:13px;cursor:pointer;white-space:nowrap}
+.theme-toggle:hover{border-color:var(--red);color:var(--red)}
+a.share{display:inline-block}
+@media(max-width:600px){header.mast .wrap{padding:10px 14px 8px;gap:10px}.theme-toggle{padding:6px 10px;font-size:12px}}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;font-family:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
@@ -84,6 +107,11 @@ section{margin-top:48px}
 .filters{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px}
 .filters button{padding:8px 14px;border-radius:999px;border:1px solid #d8d5cf;background:#fff;font:inherit;font-weight:600;font-size:13px;cursor:pointer}
 .filters button.active{background:#111;color:#fff;border-color:#111}
+/* ===== Browse by series strip (franchise hub links) ===== */
+.series-strip{display:flex;gap:8px;flex-wrap:wrap}
+.series-strip a{padding:8px 14px;border-radius:999px;border:1px solid #d8d5cf;background:#fff;font-weight:600;font-size:13px;color:#111}
+.series-strip a:hover{border-color:var(--red);color:var(--red)}
+.series-strip a b{color:var(--red)}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
 .card{border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#fff;display:flex;flex-direction:column;cursor:pointer;height:100%;transition:box-shadow .15s,transform .15s}
 .card:hover{box-shadow:0 12px 30px rgba(0,0,0,.12);transform:translateY(-3px)}
@@ -185,6 +213,7 @@ footer a{color:var(--red);font-weight:600}
 </script>
 </head>
 <body>
+<div id="readProgress" aria-hidden="true"></div>
 <div class="topbar"><div class="wrap"><span><b>ANIMEBUSTERS</b> &nbsp;Anime news, features &amp; facts</span><span id="todayDate"></span><span id="authArea" style="display:flex;gap:8px;align-items:center;position:relative"></span></div></div>
 <header class="mast"><div class="wrap">
 <button class="logo" id="logoBtn" type="button" aria-label="AnimeBusters — home">Anime<span>Busters</span><small>News • Features • Facts</small></button>
@@ -196,6 +225,7 @@ footer a{color:var(--red);font-weight:600}
 <button data-nav="about">About</button>
 </nav>
 <div class="searchbox"><input id="q" type="search" placeholder="Search articles…" aria-label="Search articles"><button class="btn" id="goSearch" style="margin:0;padding:10px 16px">Search</button></div>
+<button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark mode">🌙 Dark</button>
 </div></header>
 <main id="app"></main>
 <div id="authModal" class="authmodal-overlay" style="display:none"><div class="authmodal" role="dialog" aria-label="Sign in or join AnimeBusters">
@@ -1068,16 +1098,25 @@ $('#goSearch').onclick=()=>{curQuery=$('#q').value.trim();render();};
 $('#q').addEventListener('keydown',e=>{if(e.key==='Enter'){curQuery=e.target.value.trim();render();}});
 $('#todayDate').textContent=new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
 window.addEventListener('hashchange',render);
-/* Hide the sticky header (logo + nav + search) when scrolling down, show it again when scrolling up */
-let lastScrollY=window.scrollY||0;
-window.addEventListener('scroll',()=>{
-  const y=window.scrollY||0;
-  const mast=document.querySelector('header.mast');
-  if(!mast) return;
-  if(y>120 && y>lastScrollY+4){mast.classList.add('mast-hidden');}
-  else if(y<lastScrollY-4 || y<=120){mast.classList.remove('mast-hidden');}
-  lastScrollY=y;
-},{passive:true});
+/* The header stays visible while scrolling (sticky) — it is never hidden. */
+/* ===== Dark mode toggle + reading progress bar ===== */
+(function(){
+  var b=document.getElementById('themeToggle');
+  function syncLabel(){ if(!b) return; var dark=document.documentElement.getAttribute('data-theme')==='dark'; b.textContent=dark?'☀️ Light':'🌙 Dark'; b.setAttribute('aria-label',dark?'Switch to light mode':'Switch to dark mode'); }
+  syncLabel();
+  if(b) b.onclick=function(){ var dark=document.documentElement.getAttribute('data-theme')==='dark'; var next=dark?'light':'dark'; document.documentElement.setAttribute('data-theme',next); try{localStorage.setItem('ab-theme',next);}catch(e){} syncLabel(); };
+})();
+function updateReadProgress(){
+  var bar=document.getElementById('readProgress'); if(!bar) return;
+  var art=document.querySelector('.article-hero');
+  if(!art){ bar.style.display='none'; bar.style.width='0'; return; }
+  bar.style.display='block';
+  var top=art.getBoundingClientRect().top+window.scrollY;
+  var total=art.offsetHeight-window.innerHeight;
+  var done=total>0?Math.min(1,Math.max(0,(window.scrollY-top+80)/total)):1;
+  bar.style.width=(done*100).toFixed(1)+'%';
+}
+window.addEventListener('scroll',updateReadProgress,{passive:true});
 /* ===== AnimeBusters + Supabase (inserted before first render) =====
    SUPABASE SETUP — fill these two values, see SUPABASE_SETUP.md:
    1) Create a free project at https://supabase.com/dashboard
@@ -1255,6 +1294,36 @@ function initCarousel(){
   if(!carVisBound){ carVisBound=true; document.addEventListener('visibilitychange',function(){ if(!document.getElementById('carousel')) return; if(document.hidden) carStop(); else carStart(); }); }
   carStart();
 }
+/* ---------- Browse by series strip ----------
+   Franchise hub pages live at /topic/<slug>/ (generated by
+   gen-topic-pages.js). This strip is built live from POSTS so it stays
+   correct as new posts arrive. The allowlist + aliases mirror
+   franchise-hubs.js — keep the two in sync. A hub only shows once it
+   has 2+ posts, the same rule the generator uses, so the strip never
+   links to a hub page that does not exist. */
+const FRANCHISE_HUBS=[
+ {tag:'Naruto',name:'Naruto'},
+ {tag:'One Piece',name:'One Piece'},
+ {tag:'GTA 6',name:'GTA 6'},
+ {tag:'Phantom Blade Zero',name:'Phantom Blade Zero'},
+ {tag:'Dragon Ball',name:'Dragon Ball'},
+ {tag:'Resident Evil',name:'Resident Evil'},
+ {tag:'Pokémon',name:'Pokémon'},
+ {tag:'Frieren',name:'Frieren'},
+ {tag:'Fortnite',name:'Fortnite'},
+ {tag:'Avengers Doomsday',name:'Avengers: Doomsday'},
+ {tag:'Demon Slayer',name:'Demon Slayer'}
+];
+const FRANCHISE_ALIASES={'Dragon Ball Super':'Dragon Ball','Resident Evil Requiem':'Resident Evil','Resident Evil Veronica':'Resident Evil'};
+function hubSlug(name){ return String(name).normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,''); }
+function seriesStripHtml(){
+  const counts={};
+  POSTS.forEach(p=>{ const names={}; (p.tags||[]).forEach(t=>{ if(FRANCHISE_HUBS.some(f=>f.tag===t)) names[t]=1; if(FRANCHISE_ALIASES[t]) names[FRANCHISE_ALIASES[t]]=1; }); Object.keys(names).forEach(n=>{ counts[n]=(counts[n]||0)+1; }); });
+  const hubs=FRANCHISE_HUBS.filter(f=>counts[f.tag]>=2).map(f=>({name:f.name,slug:hubSlug(f.name),n:counts[f.tag]}));
+  if(!hubs.length) return '';
+  return '<section id="sec-series"><div class="sechead"><h2>Browse by series</h2><span>Every story about your favourite franchise, in one place</span></div>'
+  +'<div class="series-strip">'+hubs.map(h=>'<a href="/topic/'+h.slug+'/">'+esc(h.name)+' &nbsp;<b>'+h.n+' stories</b></a>').join('')+'</div></section>';
+}
 function homeHtml(){
   /* Latest News = every article (News + Feature + topic posts), newest first,
      capped at 12 so the oldest drop off as new posts arrive. Facts live in
@@ -1271,6 +1340,7 @@ function homeHtml(){
   const shownFeats=feats.filter(match);
   return ''
   +carouselHtml()
+  +seriesStripHtml()
   +'<section id="sec-latest"><div class="sechead"><h2>Latest News</h2><span>All the latest anime news, in one place</span></div>'
   +'<div class="filters">'+['All','Anime','Gaming','Comics','Manga','Movie'].map(f=>'<button type="button" data-f="'+f+'" class="'+(curFilter===f?'active':'')+'">'+f+'</button>').join('')+'</div>'
   +(q?'<p style="color:var(--muted)">Search results for \u201C'+esc(curQuery)+'\u201D \u2014 '+matchedNews.length+' article(s) found. <button class="share" onclick="clearSearch()">Clear search</button></p>':'')
@@ -1285,6 +1355,25 @@ function homeHtml(){
   +'<div class="grid">'+(shownFeats.map(cardHtml).join('')||'<p class="empty">No features match that search.</p>')+'</div></section>'
   +'<section id="sec-facts"><div class="sechead"><h2>Anime Facts</h2><span>Did you know?</span></div>'
   +'<div class="grid">'+FACT_POSTS.map(cardHtml).join('')+'</div></section>';
+}
+/* Canonical article URL + share links (WhatsApp / X / copy link).
+   The SPA runs on hash routes (#/article/<id>), so share links must use the
+   real canonical URL, not location.href. */
+function articleUrl(id){ return 'https://animebusters.dpdns.org/article/'+encodeURIComponent(String(id))+'/'; }
+function shareLinksHtml(p,sid){
+  var u=(sid==='preview') ? location.href : articleUrl(sid);
+  var t=p.title||'AnimeBusters';
+  var wa='https://wa.me/?text='+encodeURIComponent(t+' '+u);
+  var x='https://twitter.com/intent/tweet?text='+encodeURIComponent(t)+'&url='+encodeURIComponent(u);
+  return '<a class="share" href="'+wa+'" target="_blank" rel="noopener">💬 WhatsApp</a>'
+  +'<a class="share" href="'+x+'" target="_blank" rel="noopener">𝕏 Post on X</a>'
+  +'<button class="share" onclick="AB_copyLink(\''+u+'\',this)">🔗 Copy link</button>';
+}
+function AB_copyLink(url,btn){
+  function done(){ if(btn){ btn.textContent='Link copied!'; setTimeout(function(){ btn.textContent='🔗 Copy link'; },1500); } }
+  function fallback(){ try{ var ta=document.createElement('textarea'); ta.value=url; ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta); }catch(e){} }
+  if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(url).then(done,function(){ fallback(); done(); }); }
+  else { fallback(); done(); }
 }
 function articleHtml(id){
   const sid=String(id);
@@ -1302,7 +1391,7 @@ function articleHtml(id){
   +'<div class="sourcebox"><b>Source:</b> '+(p.source?'<a href="'+esc(p.source)+'" target="_blank" rel="noopener" style="color:var(--red);font-weight:700">'+esc(p.sourceName||p.source)+'</a>':'<span style="color:var(--muted)">AnimeBusters Team</span>')+'<br><span style="color:var(--muted)">This article is written in our own words. Read the original announcement at the source link above.</span></div>'
   +'<div class="tags">'+(p.tags||[]).map(t=>'<span># '+esc(t)+'</span>').join('')+'</div>'
   +'<div class="actions"><button class="like '+(isLiked(sid)?'liked':'')+'" onclick="toggleLike(\''+esc(sid)+'\')">'+(isLiked(sid)?'\u2665 Liked':'\u2661 Like this story')+' \u00B7 '+likeCount(sid)+'</button>'
-  +'<button class="share" onclick="navigator.clipboard&&navigator.clipboard.writeText(location.href);this.textContent=\'Link copied!\';setTimeout(()=>this.textContent=\'\uD83D\uDD17 Share\',1500)">\uD83D\uDD17 Share</button>'
+  +shareLinksHtml(p,sid)
   +'<button class="share" onclick="location.hash=\'#/\'">\u2190 Back to home</button></div>'
   +'</div></article>'
   +commentsSectionHtml(sid)
@@ -1375,21 +1464,21 @@ function render(){
   document.querySelectorAll('[data-nav]').forEach(b=>b.classList.remove('active'));
   updateAuthUI();
   carStop();
-  if(h==='#/account'||h.startsWith('#/account')){ app.innerHTML=accountHtml(); bindAccount(); window.scrollTo({top:0}); return; }
+  if(h==='#/account'||h.startsWith('#/account')){ app.innerHTML=accountHtml(); bindAccount(); window.scrollTo({top:0}); updateReadProgress(); return; }
   if(h.startsWith('#/article/')){
     const id=h.split('/')[2];
     app.innerHTML=articleHtml(id); bindCards(app);
     loadCommentsFor(id); loadLikes(); recordView(id);
     const f=$('#cform'); if(f) f.onsubmit=async e=>{e.preventDefault();const t=$('#ctext').value.trim();if(!t)return; try{ await postSbComment(id,t); }catch(err){ alert(err.message); openAuth('signin'); } render();};
-    window.scrollTo({top:0}); return;
+    window.scrollTo({top:0}); updateReadProgress(); return;
   }
-  if(h==='#/about'){ app.innerHTML=aboutHtml(); window.scrollTo({top:0}); return; }
+  if(h==='#/about'){ app.innerHTML=aboutHtml(); window.scrollTo({top:0}); updateReadProgress(); return; }
   app.innerHTML=homeHtml(); bindCards(app);
   initCarousel();
   /* Filtering must not scroll the page: render() always scrolls to top,
      so remember the scroll position and restore it after the re-render. */
   document.querySelectorAll('.filters button').forEach(b=>b.onclick=()=>{const y=window.scrollY;curFilter=b.dataset.f;render();window.scrollTo(0,y);});
-  window.scrollTo({top:0});
+  window.scrollTo({top:0}); updateReadProgress();
 }
 /* After an OAuth / email-confirm return, Supabase appends #access_token=... to the
    redirect URL. Redirecting to '/#/account' used to make '#/account#access_token=...',
