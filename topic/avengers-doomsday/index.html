@@ -52,6 +52,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>try{var _t=localStorage.getItem('ab-theme');if(_t==='dark'||(!_t&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)){document.documentElement.setAttribute('data-theme','dark');}}catch(e){}</script>
 <style>
 :root{--red:#e11d2e;--ink:#141414;--muted:#5b5b66;--line:#e8e6e1;--bg:#ffffff;--soft:#f7f5f2;--gold:#b7791f}
 /* ===== Dark mode =====
@@ -247,6 +248,7 @@ a.card{text-decoration:none}
 <a class="logo" href="/" aria-label="AnimeBusters — home">Anime<span>Busters</span><small>News • Features • Facts</small></a>
 <nav class="mainnav" aria-label="Main"><a href="/">Home</a><a href="/#sec-latest">News</a><a href="/#sec-features">Features</a><a href="/#sec-facts">Facts</a><a href="/#/about">About</a></nav>
 <div class="searchbox"><input id="q" type="search" placeholder="Search articles…" aria-label="Search articles"><button class="btn" id="goSearch" style="margin:0;padding:10px 16px" onclick="location.href='/?q='+encodeURIComponent(document.getElementById('q').value)">Search</button></div>
+<button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark mode">🌙 Dark</button>
 </div></header>
 <main>
 <section style="margin-top:28px"><span class="kicker">Browse by series</span><h1 style="font-size:44px;margin:10px 0">Avengers: Doomsday</h1>
@@ -260,5 +262,6 @@ a.card{text-decoration:none}
 <p><b style="color:#111">AnimeBusters</b> — anime news, blogging and facts. Articles are written in our own words, with a link to the original source in every story. No video, no streaming, no pirated links.</p>
 <p>© 2026 AnimeBusters · <a href="/#/account">My account</a> · <a href="/">Home</a></p>
 </div></footer>
+<script>(function(){var b=document.getElementById("themeToggle");if(b){var sync=function(){var d=document.documentElement.getAttribute("data-theme")==="dark";b.textContent=d?"☀️ Light":"🌙 Dark";b.setAttribute("aria-label",d?"Switch to light mode":"Switch to dark mode");};sync();b.onclick=function(){var d=document.documentElement.getAttribute("data-theme")==="dark";var next=d?"light":"dark";document.documentElement.setAttribute("data-theme",next);try{localStorage.setItem("ab-theme",next);}catch(e){}sync();};}})();</script>
 </body>
 </html>
