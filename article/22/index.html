@@ -56,8 +56,31 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>try{var _t=localStorage.getItem('ab-theme');if(_t==='dark'||(!_t&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)){document.documentElement.setAttribute('data-theme','dark');}}catch(e){}</script>
 <style>
 :root{--red:#e11d2e;--ink:#141414;--muted:#5b5b66;--line:#e8e6e1;--bg:#ffffff;--soft:#f7f5f2;--gold:#b7791f}
+/* ===== Dark mode =====
+   Theme is driven by CSS variables: [data-theme="dark"] flips the palette
+   and overrides the few rules that use hardcoded light colours. The red
+   accent stays the same in both themes. Saved choice lives in localStorage
+   (ab-theme); with no saved choice the OS preference wins. */
+[data-theme="dark"]{--red:#ff4d5e;--ink:#f0eeea;--muted:#a9a7ae;--line:#2b2b31;--bg:#141416;--soft:#1d1d21;--gold:#d19a2e}
+[data-theme="dark"] header.mast{background:var(--bg);border-bottom-color:var(--ink)}
+[data-theme="dark"] .logo,[data-theme="dark"] nav.mainnav button,[data-theme="dark"] .byline b,[data-theme="dark"] .pull{color:var(--ink)}
+[data-theme="dark"] .searchbox input,[data-theme="dark"] .comments input,[data-theme="dark"] .comments textarea,[data-theme="dark"] .postform input,[data-theme="dark"] .postform select,[data-theme="dark"] .postform textarea,[data-theme="dark"] .authmodal input,[data-theme="dark"] .acct-card input{background:#1d1d21;color:var(--ink);border-color:var(--line)}
+[data-theme="dark"] .card,[data-theme="dark"] .authmodal,[data-theme="dark"] .authmenu,[data-theme="dark"] .authuser,[data-theme="dark"] .authbtn,[data-theme="dark"] .googlebtn,[data-theme="dark"] .filters button,[data-theme="dark"] .like,[data-theme="dark"] .share,[data-theme="dark"] .btn.ghost,[data-theme="dark"] .authmodal .tabs button{background:var(--soft);color:var(--ink);border-color:var(--line)}
+[data-theme="dark"] .filters button.active,[data-theme="dark"] .authmodal .tabs button.active{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+[data-theme="dark"] .sechead{border-bottom-color:var(--ink)}
+[data-theme="dark"] .comments{border-top-color:var(--ink)}
+[data-theme="dark"] footer{border-top-color:var(--ink)}
+[data-theme="dark"] .tags span{background:var(--soft)}
+[data-theme="dark"] .setup-note{background:#2a1a1c;border-color:#5c2e33}
+/* ===== Reading progress bar + theme toggle + share links ===== */
+#readProgress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--red);z-index:200;display:none}
+.theme-toggle{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:8px 12px;font:inherit;font-weight:700;font-size:13px;cursor:pointer;white-space:nowrap}
+.theme-toggle:hover{border-color:var(--red);color:var(--red)}
+a.share{display:inline-block}
+@media(max-width:600px){header.mast .wrap{padding:10px 14px 8px;gap:10px}.theme-toggle{padding:6px 10px;font-size:12px}}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;font-family:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
@@ -116,6 +139,11 @@ section{margin-top:48px}
 .filters{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px}
 .filters button{padding:8px 14px;border-radius:999px;border:1px solid #d8d5cf;background:#fff;font:inherit;font-weight:600;font-size:13px;cursor:pointer}
 .filters button.active{background:#111;color:#fff;border-color:#111}
+/* ===== Browse by series strip (franchise hub links) ===== */
+.series-strip{display:flex;gap:8px;flex-wrap:wrap}
+.series-strip a{padding:8px 14px;border-radius:999px;border:1px solid #d8d5cf;background:#fff;font-weight:600;font-size:13px;color:#111}
+.series-strip a:hover{border-color:var(--red);color:var(--red)}
+.series-strip a b{color:var(--red)}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
 .card{border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#fff;display:flex;flex-direction:column;cursor:pointer;height:100%;transition:box-shadow .15s,transform .15s}
 .card:hover{box-shadow:0 12px 30px rgba(0,0,0,.12);transform:translateY(-3px)}
@@ -205,7 +233,7 @@ footer a{color:var(--red);font-weight:600}
 .setup-note{background:#fff4f5;border:1px solid #f5c2c7;border-left:4px solid var(--red);border-radius:8px;padding:16px 18px;margin:16px 0;line-height:1.6}
 
 /* static article pages only: nav links styled like the SPA's nav buttons */
-nav.mainnav a{display:inline-block;font-weight:700;font-size:14px;padding:9px 12px;border-bottom:3px solid transparent;color:#222}
+nav.mainnav a{display:inline-block;font-weight:700;font-size:14px;padding:9px 12px;border-bottom:3px solid transparent;color:var(--ink)}
 nav.mainnav a:hover{color:var(--red);border-bottom-color:var(--red)}
 a.card{text-decoration:none}
 </style>
@@ -220,11 +248,13 @@ a.card{text-decoration:none}
 </script>
 </head>
 <body>
+<div id="readProgress" aria-hidden="true"></div>
 <div class="topbar"><div class="wrap"><span><b>ANIMEBUSTERS</b> &nbsp;Anime news, features &amp; facts</span><span id="todayDate"></span><span id="authArea" style="display:flex;gap:8px;align-items:center;position:relative"></span></div></div>
 <header class="mast"><div class="wrap">
 <a class="logo" href="/" aria-label="AnimeBusters — home">Anime<span>Busters</span><small>News • Features • Facts</small></a>
 <nav class="mainnav" aria-label="Main"><a href="/">Home</a><a href="/#sec-latest">News</a><a href="/#sec-features">Features</a><a href="/#sec-facts">Facts</a><a href="/#/about">About</a></nav>
 <div class="searchbox"><input id="q" type="search" placeholder="Search articles…" aria-label="Search articles"><button class="btn" id="goSearch" style="margin:0;padding:10px 16px" onclick="location.href='/?q='+encodeURIComponent(document.getElementById('q').value)">Search</button></div>
+<button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark mode">🌙 Dark</button>
 </div></header>
 <main>
 <article class="article-hero"><span class="kicker">Gaming · News</span><h1>The Elder Scrolls 6: Sentinel Is in Full Production — Todd Howard Says Most of Bethesda Is On It</h1>
@@ -236,17 +266,19 @@ a.card{text-decoration:none}
 <div class="sourcebox"><b>Source:</b> <a href="https://screenrant.com/elder-scrolls-6-sentinel-november-2026-update-todd-howard/" target="_blank" rel="noopener" style="color:var(--red);font-weight:700">ScreenRant — Todd Howard on The Elder Scrolls 6: Sentinel, 29 Nov 2026</a><br><span style="color:var(--muted)">This article is written in our own words. Read the original announcement at the source link above.</span></div>
 <div class="tags"><span># Gaming</span><span># The Elder Scrolls 6</span><span># Bethesda</span><span># Todd Howard</span><span># RPG</span><span># Xbox</span></div>
 <div class="actions"><button class="like" id="likeBtn">♡ Like this story · 0</button>
-<button class="share" id="shareBtn">🔗 Share</button>
+<a class="share" href="https://wa.me/?text=The%20Elder%20Scrolls%206%3A%20Sentinel%20Is%20in%20Full%20Production%20%E2%80%94%20Todd%20Howard%20Says%20Most%20of%20Bethesda%20Is%20On%20It%20https%3A%2F%2Fanimebusters.dpdns.org%2Farticle%2F22%2F" target="_blank" rel="noopener">💬 WhatsApp</a>
+<a class="share" href="https://twitter.com/intent/tweet?text=The%20Elder%20Scrolls%206%3A%20Sentinel%20Is%20in%20Full%20Production%20%E2%80%94%20Todd%20Howard%20Says%20Most%20of%20Bethesda%20Is%20On%20It&amp;url=https%3A%2F%2Fanimebusters.dpdns.org%2Farticle%2F22%2F" target="_blank" rel="noopener">𝕏 Post on X</a>
+<button class="share" id="shareBtn">🔗 Copy link</button>
 <button class="share" onclick="location.href='/'">← Back to home</button></div>
 </div></article>
 <section class="comments"><h2 id="commentsH">Comments (0)</h2>
 <p style="color:var(--muted);font-size:14px">Comments need an account — sign in to post. Be kind, no spoilers without warning.</p>
 <div id="cformWrap"></div>
 <div id="clist"><p class="empty">Loading comments…</p></div></section>
-<section class="related"><div class="sechead"><h2>Related Articles</h2></div><div class="grid"><a class="card" href="/article/27/"><div class="imgwrap"><img src="/steam-next-fest-banner.jpg" alt="Valve Cancels February's Steam Next Fest — Steam Is Drowning in New Games" loading="lazy" style="object-position:center 50%" onerror="this.style.display='none'"></div><div class="cbody"><span class="kicker">Gaming</span><h3>Valve Cancels February's Steam Next Fest — Steam Is Drowning in New Games</h3><p>Valve has cancelled the February 2027 Steam Next Fest, saying the flood of new games hitting Steam has overwhelmed its review process. There will be no replacement — the next fest is June 2027 at the earliest.</p><div class="cmeta"><span>1 December 2026 · 3 min read</span></div></div></a><a class="card" href="/article/26/"><div class="imgwrap"><img src="/phantom-blade-zero-banner.jpg" alt="Phantom Blade Zero Isn't Done Yet — New Content Is Already in the Works" loading="lazy" style="object-position:center 50%" onerror="this.style.display='none'"></div><div class="cbody"><span class="kicker">Gaming</span><h3>Phantom Blade Zero Isn't Done Yet — New Content Is Already in the Works</h3><p>One month after launch, S-GAME says Phantom Blade Zero's first-month sales blew past expectations — and new gameplay content is already in development. Nearly half of all players have already beaten the 30-hour game.</p><div class="cmeta"><span>1 December 2026 · 3 min read</span></div></div></a><a class="card" href="/article/25/"><div class="imgwrap"><img src="/pokemon-evergreen-banner.jpg" alt="Pokémon's &quot;Evergreen&quot; Is Out — A Madhouse Music Video 30 Years in the Making" loading="lazy" style="object-position:center 40%" onerror="this.style.display='none'"></div><div class="cbody"><span class="kicker">Anime</span><h3>Pokémon's &quot;Evergreen&quot; Is Out — A Madhouse Music Video 30 Years in the Making</h3><p>After a month of countdown teases, Pokémon's 30th anniversary music video &quot;Evergreen&quot; is finally live — Madhouse animation, Naoko Yamada directing, and a song by Official HIGE DANdism that follows one fan growing up with Pokémon.</p><div class="cmeta"><span>30 November 2026 · 3 min read</span></div></div></a></div></section>
+<section class="related"><div class="sechead"><h2>Related Articles</h2></div><div class="grid"><a class="card" href="/article/35/"><div class="imgwrap"><img src="/pokopia-galcremie-banner.jpg" alt="Pokémon Pokopia’s Mystery Dancer Is Galcremie — A Fashion-Obsessed Alcremie Joins the DLC on Dec 9" loading="lazy" style="object-position:center 40%" onerror="this.style.display='none'"></div><div class="cbody"><span class="kicker">Gaming</span><h3>Pokémon Pokopia’s Mystery Dancer Is Galcremie — A Fashion-Obsessed Alcremie Joins the DLC on Dec 9</h3><p>The Pokémon Company spent 12 hours teasing a mystery Pokémon dancing nonstop on a livestream — and tonight it finally showed its face. Meet Galcremie, the sweet-covered Alcremie who will be your fashion coach in Pokopia’s Dazzling Decorations DLC, out December 9.</p><div class="cmeta"><span>2 December 2026 · 3 min read</span></div></div></a><a class="card" href="/article/36/"><div class="imgwrap"><img src="/the-one-piece-remake-banner.jpg" alt="THE ONE PIECE Finally Has a Date — Feb 4, 2027, and the New Trailer Looks Incredible" loading="lazy" style="object-position:center 0%" onerror="this.style.display='none'"></div><div class="cbody"><span class="kicker">Anime</span><h3>THE ONE PIECE Finally Has a Date — Feb 4, 2027, and the New Trailer Looks Incredible</h3><p>Netflix and WIT Studio just dropped the full trailer for THE ONE PIECE, their remake of the One Piece anime — and locked in February 4, 2027 for all seven episodes at once. The original Japanese cast is back, the English dub has a brand-new crew, and fans are already arguing about Luffy’s new voice.</p><div class="cmeta"><span>3 December 2026 · 4 min read</span></div></div></a><a class="card" href="/article/37/"><div class="imgwrap"><img src="/frieren-return-banner.jpg" alt="Frieren’s Manga Is Finally Coming Back — It Returns in 2027 After a Year on Hiatus" loading="lazy" style="object-position:center 0%" onerror="this.style.display='none'"></div><div class="cbody"><span class="kicker">Manga</span><h3>Frieren’s Manga Is Finally Coming Back — It Returns in 2027 After a Year on Hiatus</h3><p>After more than a year away, Frieren: Beyond Journey’s End is coming back. Shogakukan has confirmed the manga resumes serialization in Weekly Shonen Sunday in 2027 — and while fans wait, a brand-new side story starts this week, with anime Season 3 landing in October.</p><div class="cmeta"><span>3 December 2026 · 3 min read</span></div></div></a></div></section>
 </main>
 <footer><div class="wrap">
-<p><b style="color:#111">AnimeBusters</b> — anime news, blogging and facts. Articles are written in our own words, with a link to the original source in every story. No video, no streaming, no pirated links.</p>
+<p><b style="color:var(--ink)">AnimeBusters</b> — anime news, blogging and facts. Articles are written in our own words, with a link to the original source in every story. No video, no streaming, no pirated links.</p>
 <p>© 2026 AnimeBusters · <a href="/#/account">My account</a> · <a href="/">Home</a></p>
 </div></footer>
 <div id="authModal" class="authmodal-overlay" style="display:none"><div class="authmodal" role="dialog" aria-label="Sign in or join AnimeBusters">
@@ -310,7 +342,9 @@ window.AB_editComment=function(cid,oldText){ var t=prompt("Edit your comment:",o
 function recordView(){ if(!sb) return; try{ var k="ab_viewed_"+POST_ID; if(sessionStorage.getItem(k)) return; sessionStorage.setItem(k,"1"); sb.from("post_views").insert({post_id:POST_ID}).then(function(){}); }catch(e){} }
 function refreshAll(){ updateAuthUI(); renderLike(); renderComments(); loadLikes(); loadComments(); }
 document.getElementById("todayDate").textContent=new Date().toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
-document.getElementById("shareBtn").onclick=function(){ if(navigator.clipboard) navigator.clipboard.writeText(location.href); this.textContent="Link copied!"; var b=this; setTimeout(function(){ b.textContent="🔗 Share"; },1500); };
+document.getElementById("shareBtn").onclick=function(){ var btn=this, u=location.href; function done(){ btn.textContent="Link copied!"; setTimeout(function(){ btn.textContent="🔗 Copy link"; },1500); } function fb(){ try{ var ta=document.createElement("textarea"); ta.value=u; ta.style.position="fixed"; ta.style.opacity="0"; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); document.body.removeChild(ta); }catch(e){} } if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(u).then(done,function(){ fb(); done(); }); } else { fb(); done(); } };
+/* Theme toggle + reading progress (static pages) */
+(function(){ var b=document.getElementById("themeToggle"); if(b){ var sync=function(){ var d=document.documentElement.getAttribute("data-theme")==="dark"; b.textContent=d?"☀️ Light":"🌙 Dark"; b.setAttribute("aria-label",d?"Switch to light mode":"Switch to dark mode"); }; sync(); b.onclick=function(){ var d=document.documentElement.getAttribute("data-theme")==="dark"; var next=d?"light":"dark"; document.documentElement.setAttribute("data-theme",next); try{localStorage.setItem("ab-theme",next);}catch(e){} sync(); }; } var bar=document.getElementById("readProgress"); function upd(){ if(!bar) return; bar.style.display="block"; var h=document.documentElement; var max=h.scrollHeight-h.clientHeight; bar.style.width=(max>0?(h.scrollTop/max*100):100)+"%"; } window.addEventListener("scroll",upd,{passive:true}); upd(); })();
 document.getElementById("likeBtn").onclick=function(){ AB_toggleLike(); };
 if(sb){ sb.auth.getSession().then(function(r){ session=r.data.session||null; if(session) upsertProfile(); refreshAll(); recordView(); }); sb.auth.onAuthStateChange(function(ev,s){ session=s; if(s) upsertProfile(); refreshAll(); }); } else { refreshAll(); }
 })();
