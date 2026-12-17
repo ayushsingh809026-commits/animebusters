@@ -199,6 +199,136 @@ footer a{color:var(--red);font-weight:600}
 .acct-card label{display:block;font-weight:700;font-size:13px;margin:14px 0 6px}
 .acct-card input{width:100%;padding:12px;border:1px solid #d8d5cf;border-radius:8px;font:inherit;font-size:15px;background:#fff}
 .setup-note{background:#fff4f5;border:1px solid #f5c2c7;border-left:4px solid var(--red);border-radius:8px;padding:16px 18px;margin:16px 0;line-height:1.6}
+
+/* ===== Homepage redesign 2026-12-17: hero grid, varied cards, capped sections ===== */
+:root{--band:#141416;--band-ink:#f4f1ec;--band-muted:#a9a7ae;--band-line:#2c2c32}
+[data-theme="dark"]{--band:#1d1d22}
+.herogrid{display:grid;grid-template-columns:1.9fr 1fr;gap:36px;margin-top:34px}
+.leadstory{display:block;cursor:pointer}
+.leadstory .imgwrap{aspect-ratio:16/7.4;border-radius:10px;overflow:hidden;background:linear-gradient(135deg,#e11d2e,#7c1d2e)}
+.leadstory img,.compact img,.rowitem img,.rail-item img,.maglead img,.featcard img,.factcard img{width:100%;height:100%;object-fit:cover;object-position:center 30%;transition:transform .45s}
+.leadstory:hover img,.compact:hover img,.rowitem:hover img,.rail-item:hover img,.maglead:hover img,.featcard:hover img{transform:scale(1.035)}
+.leadstory h1{font-size:clamp(30px,3.6vw,46px);margin:12px 0 10px;line-height:1.08}
+.leadstory p{color:var(--muted);font-size:16.5px;margin:0;max-width:62ch}
+.leadstory:hover h1,.compact:hover h3,.rowitem:hover h3,.rail-item:hover h3,.maglead:hover h3,.trenditem:hover h3,.featcard:hover h3{color:var(--red)}
+.meta-line{font-size:12px;color:var(--muted);margin-top:10px}
+.meta-line b{color:var(--ink)}
+.meta-line .cnt{color:var(--red);font-weight:700}
+.latest-rail{border-left:1px solid var(--line);padding-left:32px}
+.rail-head{display:flex;align-items:center;gap:14px;margin-bottom:6px}
+.rail-head h2{font-size:20px;margin:0;white-space:nowrap}
+.rail-head:after{content:"";flex:1;height:2px;background:var(--red)}
+.rail-item{display:grid;grid-template-columns:104px 1fr;gap:16px;padding:14px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.rail-item:last-child{border-bottom:0}
+.rail-item .imgwrap{aspect-ratio:16/10;border-radius:6px;overflow:hidden;background:var(--soft)}
+.rail-item h3{font-size:16.5px;margin:4px 0 6px}
+.hero-four{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;border-top:2px solid var(--ink);margin-top:32px;padding-top:32px}
+.compact{display:block;cursor:pointer}
+.compact .imgwrap{aspect-ratio:16/8.6;border-radius:8px;overflow:hidden;background:var(--soft)}
+.compact h3{font-size:18.5px;margin:10px 0 6px}
+.compact p{color:var(--muted);font-size:14px;margin:6px 0 0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.sechead2{display:flex;align-items:stretch;gap:14px;margin-bottom:24px;flex-wrap:wrap}
+.sechead2:before{content:"";width:5px;border-radius:2px;background:var(--red)}
+.sechead2 h2{font-size:34px;margin:0}
+.sechead2 .sub{color:var(--muted);font-size:13.5px;align-self:flex-end;padding-bottom:6px}
+.sechead2 .more-link{margin-left:auto;align-self:center;background:none;border:0;font:inherit;font-weight:800;color:var(--red);cursor:pointer;font-size:14px;padding:6px 2px}
+.sechead2 .more-link:disabled{opacity:.55;cursor:default}
+.feedgrid{display:grid;grid-template-columns:1.85fr 1fr;gap:48px;align-items:start}
+.rowitem{display:grid;grid-template-columns:212px 1fr;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.rowitem:first-child{padding-top:0}
+.rowitem .imgwrap{aspect-ratio:16/10;border-radius:8px;overflow:hidden;background:var(--soft)}
+.rowitem h3{font-size:21px;margin:6px 0 8px}
+.rowitem p{color:var(--muted);font-size:14px;margin:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.seemore-wrap{text-align:center;margin-top:28px}
+.seemore-btn{background:var(--ink);color:var(--bg);border:0;border-radius:999px;padding:15px 44px;font:inherit;font-weight:800;font-size:15px;cursor:pointer}
+.seemore-btn:hover{background:var(--red);color:#fff}
+.seemore-count{color:var(--muted);font-size:13px;margin-top:12px}
+.trendpanel{position:sticky;top:76px;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:24px}
+.trendpanel .rail-head{margin-bottom:4px}
+.trenditem{display:grid;grid-template-columns:38px 1fr;gap:14px;padding:14px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.trenditem:last-child{border-bottom:0;padding-bottom:0}
+.trenditem .num{font-family:'Fraunces',Georgia,serif;font-weight:900;font-size:32px;line-height:1;color:var(--red)}
+.trenditem h3{font-size:16px;margin:4px 0 6px}
+.band{background:var(--band);color:var(--band-ink);border-radius:12px;padding:40px 36px;margin-top:52px}
+.band .sechead2 .sub{color:var(--band-muted)}
+.band .meta-line{color:var(--band-muted)}
+.band .meta-line b{color:var(--band-ink)}
+.band .compact p{color:var(--band-muted)}
+.maggrid{display:grid;grid-template-columns:1.25fr 1fr;gap:36px}
+.maglead{display:block;cursor:pointer}
+.maglead .imgwrap{aspect-ratio:16/8.2;border-radius:10px;overflow:hidden;background:var(--soft)}
+.maglead h3{font-size:clamp(24px,2.6vw,33px);margin:12px 0 8px;line-height:1.12}
+.maglead p{color:var(--muted);margin:0}
+.band .maglead p{color:var(--band-muted)}
+.quad{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.quad .compact h3{font-size:16.5px}
+.moregrid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:28px}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.trio .compact h3{font-size:20px}
+.under-rows{display:grid;grid-template-columns:1fr 1fr;gap:0 36px;margin-top:10px}
+.under-rows .rowitem{grid-template-columns:128px 1fr}
+.under-rows .rowitem h3{font-size:17.5px}
+.splitgrid{display:grid;grid-template-columns:1fr 1.15fr;gap:40px;align-items:start}
+.splitgrid .rail-item{grid-template-columns:128px 1fr}
+.splitgrid .rail-item:first-of-type{padding-top:0}
+.social-strip{border-top:2px solid var(--ink);border-bottom:1px solid var(--line);padding:34px 0;margin-top:52px;display:flex;gap:24px;align-items:center;flex-wrap:wrap}
+.social-strip h2{font-size:27px;margin:0 0 8px}
+.social-strip h2 span{color:var(--red)}
+.social-strip p{color:var(--muted);font-size:14.5px;margin:0;max-width:56ch}
+.social-strip .soc-btns{margin-left:auto;display:flex;gap:10px;flex-wrap:wrap}
+.soc-btn{display:inline-block;border-radius:999px;padding:12px 22px;font-weight:800;font-size:14px;background:var(--red);color:#fff}
+.soc-btn.ghost{background:none;color:var(--ink);border:1px solid var(--ink)}
+.featgrid{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.featcard{display:grid;grid-template-columns:1.1fr 1fr;background:var(--soft);border:1px solid var(--line);border-radius:12px;overflow:hidden;cursor:pointer}
+.featcard .imgwrap{min-height:210px;background:var(--soft)}
+.featcard .fbody{padding:24px;display:flex;flex-direction:column}
+.featcard h3{font-size:20px;margin:8px 0}
+.featcard p{color:var(--muted);font-size:14px;margin:0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.featcard .meta-line{margin-top:auto;padding-top:14px}
+.factgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.factcard{display:block;border-top:3px solid var(--red);padding-top:16px;cursor:pointer}
+.factcard .imgwrap{aspect-ratio:16/8.5;border-radius:8px;overflow:hidden;background:var(--soft);margin-bottom:12px}
+.factcard h3{font-size:18.5px;margin:0 0 8px}
+.factcard p{color:var(--muted);font-size:13.5px;margin:0}
+footer{background:#111113;color:#a9a7ae;border-top:0;margin-top:68px;padding:54px 20px 0}
+footer .footgrid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:40px;padding-bottom:44px}
+footer .fword{font-family:'Fraunces',Georgia,serif;font-weight:900;font-size:34px;color:#fff;line-height:1}
+footer .fword span{color:#ff4d5e}
+footer .fword small{display:block;font-family:'Inter',sans-serif;font-size:10.5px;font-weight:800;letter-spacing:.34em;text-transform:uppercase;color:#8b8992;margin-top:6px}
+footer .fblurb{font-size:13.5px;line-height:1.65;margin:16px 0 0;max-width:38ch}
+footer h4{font-size:11px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:#fff;margin:4px 0 16px}
+footer .flinks a,footer .flinks button{display:block;color:#c9c6c0;font-size:14px;font-weight:500;padding:5px 0;background:none;border:0;font:inherit;cursor:pointer;text-align:left}
+footer .flinks a:hover,footer .flinks button:hover{color:#ff8b96}
+footer .legalbar{border-top:1px solid #2c2c32;padding:18px 0 26px;font-size:12.5px;color:#8b8992;display:flex;gap:18px;flex-wrap:wrap}
+footer .legalbar b{color:#fff}
+@media(max-width:1020px){.herogrid{grid-template-columns:1.6fr 1fr}.featgrid{grid-template-columns:1fr}}
+@media(max-width:820px){
+ .herogrid{grid-template-columns:1fr;gap:26px}
+ .leadstory h1{font-size:29px}
+ .latest-rail{border-left:0;padding-left:0}
+ .hero-four{grid-template-columns:1fr 1fr}
+ .feedgrid{grid-template-columns:1fr;gap:36px}
+ .trendpanel{position:static}
+ .rowitem{grid-template-columns:128px 1fr;gap:14px}
+ .rowitem p{display:none}
+ .rowitem h3{font-size:17px}
+ .sechead2 h2{font-size:27px}
+ .sechead2 .sub{display:none}
+ .band{padding:30px 20px}
+ .maggrid,.splitgrid{grid-template-columns:1fr;gap:26px}
+ .moregrid{grid-template-columns:1fr 1fr}
+ .trio{grid-template-columns:1fr;gap:0}
+ .trio .compact{display:grid;grid-template-columns:128px 1fr;gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
+ .trio .compact p{display:none}
+ .trio .compact h3{font-size:17px;margin-top:4px}
+ .under-rows{grid-template-columns:1fr}
+ .featcard{grid-template-columns:1fr}
+ .featcard .imgwrap{aspect-ratio:16/8.5;min-height:0}
+ .factgrid{grid-template-columns:1fr 1fr}
+ footer .footgrid{grid-template-columns:1fr 1fr}
+ footer .fbrand{grid-column:1/-1}
+}
+@media(max-width:400px){.rowitem,.trio .compact{grid-template-columns:112px 1fr}.factgrid{grid-template-columns:1fr}}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <!-- Google AdSense site verification (ca-pub-1682638723134761) -->
@@ -254,10 +384,27 @@ footer a{color:var(--red);font-weight:600}
 <p style="color:var(--muted);font-size:12px;margin-top:12px">By joining you agree to be kind in comments — no spoilers without a warning, no hate. Your password is stored by Supabase Auth, never in the site file, and never shown to anyone.</p>
 </div></div>
 <footer><div class="wrap">
-<p><b style="color:#111">AnimeBusters</b> — anime news, blogging and facts. Articles are written in our own words, with a link to the original source in every story. No video, no streaming, no pirated links.</p>
-<p>Sources for starter stories: Anime News Network (November 2026), ComicBook.com (9 Nov 2026), FandomWire / Crunchyroll (12 Nov 2026), AnimeDex (Nov 2026).</p>
-<p id="footerLinks">© 2026 AnimeBusters · <a href="#/account">My account</a></p>
-</div></footer>
+<div class="footgrid">
+<div class="fbrand"><div class="fword">Anime<span>Busters</span><small>News • Features • Facts</small></div>
+<p class="fblurb">Anime news, features and facts in plain English — written in our own words, with a link to the original source in every story. No video, no streaming, no pirated links.</p></div>
+<div class="flinks"><h4>Sections</h4>
+<button type="button" onclick="goSection('sec-latest')">Latest News</button>
+<button type="button" onclick="goSection('sec-anime')">Anime</button>
+<button type="button" onclick="goSection('sec-gaming')">Gaming</button>
+<button type="button" onclick="goSection('sec-movies')">Movies</button>
+<button type="button" onclick="goSection('sec-features')">Features</button>
+<button type="button" onclick="goSection('sec-facts')">Anime Facts</button></div>
+<div class="flinks"><h4>Series</h4><span id="footSeries"></span></div>
+<div class="flinks"><h4>AnimeBusters</h4>
+<a href="#/about">About us</a>
+<a href="mailto:ayushsingh809026@gmail.com">Contact us</a>
+<a href="#/privacy">Privacy Policy</a>
+<a href="https://www.instagram.com/animebusters.in" target="_blank" rel="noopener">Instagram</a>
+<a href="https://x.com/patrioticme07" target="_blank" rel="noopener">X</a>
+<a href="#/account">Reader account</a></div>
+</div>
+<div class="legalbar"><span><b>© 2026 AnimeBusters</b></span><span>Every story links to its original source.</span><span id="footCounts"></span></div>
+</div></footer></div></footer>
 <script>
 /* AnimeBusters — blogging-only site. */
 const $=s=>document.querySelector(s);
@@ -1194,10 +1341,33 @@ function topicOf(p){
   return 'Anime';
 }
 function topicLabel(p){ const t=topicOf(p); const c=p.category||''; return (!c||t===c)?t:t+' · '+c; }
-function topicSectionHtml(t){
-  const list=POSTS.filter(p=>topicOf(p)===t).slice().sort((a,b)=>String(postDate(b)).localeCompare(String(postDate(a))));
-  const empty='<p class="empty">No '+t.toLowerCase()+' posts yet — publish one from the admin and it will appear here.</p>';
-  return '<section><div class="sechead"><h2>'+t+'</h2><span>'+TOPIC_SUBS[t]+'</span></div><div class="grid">'+(list.map(cardHtml).join('')||empty)+'</div></section>';
+let topicShown={};
+function topicMore(t){ const y=window.scrollY; topicShown[t]=(topicShown[t]||5)+4; render(); window.scrollTo(0,y); }
+function topicSectionHtml(t,heroIds){
+  /* Category sections lead with the newest stories IN that topic
+     (excluding only the hero nine, so the section always opens fresh). */
+  const list=POSTS.filter(p=>p.category!=='Fact'&&topicOf(p)===t&&!(heroIds&&heroIds[String(p.id)])).slice().sort(byLatest);
+  if(!list.length) return '';
+  const cap=topicShown[t]||5;
+  const shown=list.slice(0,cap), rest=list.slice(cap);
+  const label=t==='Movie'?'Movies':t;
+  const moreBtn=rest.length?'<button type="button" class="more-link" onclick="topicMore(\''+t+'\')">More '+label+' →</button>'
+    :(cap>5?'<button type="button" class="more-link" disabled>That is every story</button>':'');
+  const head='<div class="sechead2"><h2>'+label+'</h2><span class="sub">'+TOPIC_SUBS[t]+'</span>'+moreBtn+'</div>';
+  const extra=shown.slice(5).length?'<div class="moregrid">'+shown.slice(5).map(p=>compactHtml(p)).join('')+'</div>':'';
+  if(t==='Anime'){
+    return '<section class="band" id="sec-anime">'+head+'<div class="maggrid">'+magLeadHtml(shown[0])
+      +'<div class="quad">'+shown.slice(1,5).map(p=>compactHtml(p)).join('')+'</div></div>'+extra+'</section>';
+  }
+  if(t==='Gaming'){
+    return '<section id="sec-gaming">'+head+'<div class="trio">'+shown.slice(0,3).map(p=>compactHtml(p,true)).join('')+'</div>'
+      +(shown.length>3?'<div class="under-rows">'+shown.slice(3,5).map(rowHtml).join('')+'</div>':'')+extra+'</section>';
+  }
+  if(t==='Movie'){
+    return '<section id="sec-movies">'+head+'<div class="splitgrid">'+magLeadHtml(shown[0])
+      +'<div>'+shown.slice(1,5).map(railItemHtml).join('')+'</div></div>'+extra+'</section>';
+  }
+  return '<section id="sec-'+t.toLowerCase()+'">'+head+'<div>'+shown.slice(0,5).map(rowHtml).join('')+'</div>'+extra+'</section>';
 }
 function cardHtml(p){
  const c=getComments(p.id).length;
@@ -1299,6 +1469,16 @@ function bindWrite(){
   $('#postOut').textContent='// Paste this at the TOP of the POSTS array, then redeploy to Netlify to publish:\n{id:'+id+',category:'+JSON.stringify(cat)+',date:'+JSON.stringify(date)+',img:'+JSON.stringify(img)+',tags:[],\n title:'+JSON.stringify(title)+',\n excerpt:'+JSON.stringify(excerpt)+',\n body:'+JSON.stringify(body)+',\n source:'+JSON.stringify(source||'https://www.animenewsnetwork.com/news/2026/11')+',sourceName:\'Anime News Network\'},';
  };
  $('#copyPost').onclick=async()=>{try{await navigator.clipboard.writeText($('#postOut').textContent);$('#copyPost').textContent='Copied!';setTimeout(()=>{$('#copyPost').textContent='Copy code';},1500);}catch(e){}};
+}
+function goSection(id){ const go=()=>{ const el=document.getElementById(id); if(el) el.scrollIntoView({behavior:'smooth'}); };
+  if((location.hash||'#/')!=='#/'&&location.hash!==''){ location.hash='#/'; setTimeout(go,60); } else go(); }
+function fillFooter(){ const counts={};
+  POSTS.forEach(p=>{ const names={}; (p.tags||[]).forEach(t=>{ if(FRANCHISE_HUBS.some(f=>f.tag===t)) names[t]=1; if(FRANCHISE_ALIASES[t]) names[FRANCHISE_ALIASES[t]]=1; }); Object.keys(names).forEach(n=>{ counts[n]=(counts[n]||0)+1; }); });
+  const hubs=FRANCHISE_HUBS.filter(f=>counts[f.tag]>=2).slice(0,6);
+  const fs=document.getElementById('footSeries');
+  if(fs) fs.innerHTML=hubs.map(h=>'<a href="/topic/'+hubSlug(h.name)+'">'+esc(h.name)+' · '+counts[h.tag]+' stories</a>').join('');
+  const fc=document.getElementById('footCounts');
+  if(fc) fc.textContent=POSTS.filter(p=>p.category!=='Fact').length+' stories, '+POSTS.filter(p=>p.category==='Fact').length+' facts.';
 }
 function goHome(){curQuery='';curFilter='All';const q=$('#q');if(q)q.value='';location.hash='#/';render();}
 $('#logoBtn').onclick=goHome;
@@ -1420,12 +1600,77 @@ async function recordView(id){
   }catch(e){ /* counting must never break reading the article */ }
 }
 /* ---------- public rendering overrides (same design, Supabase-aware) ---------- */
+/* ---------- Homepage redesign helpers (2026-12-17) ----------
+   Latest-first everywhere: news sorted by date desc, numeric id desc as
+   tie-break (newest post first within a day). Dates are day-granularity
+   in the data, so relative labels are Today / Yesterday / N days ago. */
+function byLatest(a,b){
+  const d=String(postDate(b)).localeCompare(String(postDate(a)));
+  if(d) return d;
+  const ai=parseInt(a.id,10), bi=parseInt(b.id,10);
+  return (isNaN(bi)?-1:bi)-(isNaN(ai)?-1:ai);
+}
+function relTime(p){
+  const t=new Date(String(postDate(p))+'T00:00:00').getTime();
+  if(isNaN(t)) return fmtDate(postDate(p));
+  const now=new Date(); const today=new Date(now.getFullYear(),now.getMonth(),now.getDate()).getTime();
+  const days=Math.round((today-t)/86400000);
+  if(days<=0) return 'Today';
+  if(days===1) return 'Yesterday';
+  if(days<7) return days+' days ago';
+  if(days<14) return '1 week ago';
+  if(days<35) return Math.floor(days/7)+' weeks ago';
+  return fmtDate(postDate(p));
+}
+function countsHtml(p){
+  const l=likeCount(String(p.id)), c=getComments(String(p.id)).length;
+  let h='';
+  if(l>0) h+=' · <span class="cnt">♥ '+l+'</span>';
+  if(c>0) h+=' · <span class="cnt">💬 '+c+'</span>';
+  return h;
+}
+function metaLine(p,author){
+  return '<div class="meta-line"><b>'+relTime(p)+'</b> · '+readTime(bodyText(p))+(author?' · '+esc(postAuthor(p)):'')+countsHtml(p)+'</div>';
+}
+function artHref(p){ return '/article/'+esc(String(p.id))+'/'; }
+function leadHtml(p){
+  return '<a class="leadstory" href="'+artHref(p)+'"><div class="imgwrap">'+imgTag(postHeroImg(p),p.title,p.heroPos||p.imgPos)+'</div>'
+  +'<span class="kicker" style="display:block;margin-top:16px">'+esc(topicOf(p))+' · Top story</span><h1>'+esc(p.title)+'</h1><p>'+esc(p.excerpt)+'</p>'+metaLine(p,true)+'</a>';
+}
+function railItemHtml(p){
+  return '<a class="rail-item" href="'+artHref(p)+'"><div class="imgwrap">'+imgTag(postImg(p),p.title,p.imgPos)+'</div>'
+  +'<div><span class="kicker">'+esc(topicOf(p))+'</span><h3>'+esc(p.title)+'</h3>'+metaLine(p)+'</div></a>';
+}
+function compactHtml(p,withExcerpt){
+  return '<a class="compact" href="'+artHref(p)+'"><div class="imgwrap">'+imgTag(postImg(p),p.title,p.imgPos)+'</div>'
+  +'<span class="kicker" style="display:block;margin-top:12px">'+esc(topicOf(p))+'</span><h3>'+esc(p.title)+'</h3>'
+  +(withExcerpt?'<p>'+esc(p.excerpt)+'</p>':'')+metaLine(p)+'</a>';
+}
+function rowHtml(p){
+  return '<a class="rowitem" href="'+artHref(p)+'"><div class="imgwrap">'+imgTag(postImg(p),p.title,p.imgPos)+'</div>'
+  +'<div><span class="kicker">'+esc(topicOf(p))+'</span><h3>'+esc(p.title)+'</h3><p>'+esc(p.excerpt)+'</p>'+metaLine(p)+'</div></a>';
+}
+function magLeadHtml(p){
+  return '<a class="maglead" href="'+artHref(p)+'"><div class="imgwrap">'+imgTag(postHeroImg(p),p.title,p.heroPos||p.imgPos)+'</div>'
+  +'<span class="kicker" style="display:block;margin-top:14px">'+esc(topicOf(p))+'</span><h3>'+esc(p.title)+'</h3><p>'+esc(p.excerpt)+'</p>'+metaLine(p)+'</a>';
+}
+function trendItemHtml(p,i){
+  return '<a class="trenditem" href="'+artHref(p)+'"><span class="num">'+(i+1)+'</span>'
+  +'<div><span class="kicker">'+esc(topicOf(p))+'</span><h3>'+esc(p.title)+'</h3>'+metaLine(p)+'</div></a>';
+}
+function featCardHtml(p){
+  return '<a class="featcard" href="'+artHref(p)+'"><div class="imgwrap">'+imgTag(postImg(p),p.title,p.imgPos)+'</div>'
+  +'<div class="fbody"><span class="kicker">Feature · '+esc(topicOf(p))+'</span><h3>'+esc(p.title)+'</h3><p>'+esc(p.excerpt)+'</p>'+metaLine(p)+'</div></a>';
+}
+function factCardHtml(p){
+  return '<a class="factcard" href="'+artHref(p)+'"><div class="imgwrap">'+imgTag(postImg(p),p.title,p.imgPos)+'</div>'
+  +'<h3>'+esc(p.title)+'</h3><p>'+esc(p.excerpt)+'</p></a>';
+}
 function cardHtml(p){
-  const c=getComments(String(p.id)).length;
   return '<article class="card" data-id="'+esc(String(p.id))+'" tabindex="0" role="link" aria-label="'+esc(p.title)+'">'
   +'<div class="imgwrap">'+imgTag(postImg(p),p.title,p.imgPos)+'</div>'
   +'<div class="cbody"><span class="kicker">'+esc(topicOf(p))+'</span><h3>'+esc(p.title)+'</h3><p>'+esc(p.excerpt)+'</p>'
-  +'<div class="cmeta"><span>'+fmtDate(postDate(p))+' \u00B7 '+readTime(bodyText(p))+'</span><span><b>\u2665 '+likeCount(String(p.id))+'</b> \u00B7 \uD83D\uDCAC '+c+'</span></div></div></article>';
+  +'<div class="cmeta"><span><b>'+relTime(p)+'</b> · '+readTime(bodyText(p))+'</span><span>'+countsHtml(p).replace(/^ · /,'')+'</span></div></div></article>';
 }
 /* Trending = relevance: reader likes plus a recency bonus that fades over
    7 days, so a big new post tops the list on arrival and older posts drop
@@ -1437,9 +1682,9 @@ function trendingScore(p){
   const recency=days<=7?(7-days)*5:0; /* today +35, a week old 0 */
   return likeCount(String(p.id))+recency;
 }
-function trendingPosts(){
-  const pool=POSTS.filter(p=>p.category!=='Fact');
-  return pool.slice().sort((a,b)=>trendingScore(b)-trendingScore(a)).slice(0,6);
+function trendingPosts(exclude){
+  const pool=POSTS.filter(p=>p.category!=='Fact' && !(exclude&&exclude[String(p.id)]));
+  return pool.slice().sort((a,b)=>trendingScore(b)-trendingScore(a)||byLatest(a,b)).slice(0,6);
 }
 /* ---------- Hero carousel (trending stories) ----------
    The homepage hero is a rotating carousel, not one static story.
@@ -1543,37 +1788,73 @@ function seriesStripHtml(){
   return '<section id="sec-series"><div class="sechead"><h2>Browse by series</h2><span>Every story about your favourite franchise, in one place</span></div>'
   +'<div class="series-strip">'+hubs.map(h=>'<a href="/topic/'+h.slug+'/">'+esc(h.name)+' &nbsp;<b>'+h.n+' stories</b></a>').join('')+'</div></section>';
 }
+let latestShown=12, featShown=4, homeStateKey='';
+function latestMore(){ const y=window.scrollY; latestShown+=8; render(); window.scrollTo(0,y); }
+function featMore(){ const y=window.scrollY; featShown+=4; render(); window.scrollTo(0,y); }
 function homeHtml(){
-  /* Latest News = every article (News + Feature + topic posts), newest first,
-     capped at 12 so the oldest drop off as new posts arrive. Facts live in
-     their own section and stay out. Feature posts (GTA 6, Doomsday) used to
-     be excluded here, so they never appeared in Latest News and the
-     Gaming/Movie filter chips matched nothing. */
-  const byDateDesc=(a,b)=>String(postDate(b)).localeCompare(String(postDate(a)));
-  const news=POSTS.filter(p=>p.category!=='Fact').slice().sort(byDateDesc);
-  const feats=POSTS.filter(p=>p.category==='Feature');
+  /* Latest-first pool: hero = newest 9 overall, Latest feed = next
+     newest, Trending ranked by likes+recency outside hero+feed,
+     category sections lead with their own newest (hero excluded only).
+     Facts strictly category==='Fact'. */
+  const news=POSTS.filter(p=>p.category!=='Fact').slice().sort(byLatest);
   const q=curQuery.trim().toLowerCase();
+  const key=curFilter+'|'+q;
+  if(key!==homeStateKey){ homeStateKey=key; latestShown=12; }
   const match=p=>!q||(p.title+' '+p.excerpt+' '+bodyText(p)).toLowerCase().includes(q);
-  const matchedNews=news.filter(match).filter(p=>curFilter==='All'||topicOf(p)===curFilter);
-  const shownNews=matchedNews.slice(0,12);
-  const shownFeats=feats.filter(match);
+  const hero=news.slice(0,9);
+  const heroIds={}; hero.forEach(p=>heroIds[String(p.id)]=1);
+  const heroHtml=hero.length?'<div class="herogrid">'+leadHtml(hero[0])
+    +'<div class="latest-rail"><div class="rail-head"><h2>The Latest</h2></div>'+hero.slice(1,5).map(railItemHtml).join('')+'</div></div>'
+    +(hero.length>5?'<div class="hero-four">'+hero.slice(5,9).map(p=>compactHtml(p)).join('')+'</div>':''):'';
+  const feedPool=news.filter(match).filter(p=>curFilter==='All'||topicOf(p)===curFilter)
+    .filter(p=>!((curFilter==='All'&&!q)&&heroIds[String(p.id)]));
+  const shownFeed=feedPool.slice(0,latestShown);
+  const feedLeft=feedPool.length-shownFeed.length;
+  const trendExclude={}; Object.assign(trendExclude,heroIds);
+  feedPool.slice(0,12).forEach(p=>trendExclude[String(p.id)]=1);
+  const trending=trendingPosts(trendExclude);
+  const feats=POSTS.filter(p=>p.category==='Feature'&&!heroIds[String(p.id)]).slice().sort(byLatest).filter(match);
+  const shownFeats=feats.slice(0,featShown);
+  const facts=POSTS.filter(p=>p.category==='Fact');
+  const social='<div class="social-strip"><div><h2>The news, before it\u2019s <span>everywhere.</span></h2>'
+    +'<p>Two Instagram posts a day with the full story on the image, plus the blog link in Stories. Follow along between articles.</p></div>'
+    +'<div class="soc-btns"><a class="soc-btn" href="https://www.instagram.com/animebusters.in" target="_blank" rel="noopener">Instagram @animebusters.in</a>'
+    +'<a class="soc-btn ghost" href="https://x.com/patrioticme07" target="_blank" rel="noopener">Follow on X</a></div></div>';
   return ''
-  +carouselHtml()
+  +heroHtml
   +seriesStripHtml()
-  +'<section id="sec-latest"><div class="sechead"><h2>Latest News</h2><span>All the latest anime news, in one place</span></div>'
+  +'<section id="sec-latest"><div class="feedgrid"><div>'
+  +'<div class="sechead2"><h2>Latest News</h2><span class="sub">Everything we publish, newest first</span></div>'
   +'<div class="filters">'+['All','Anime','Gaming','Comics','Manga','Movie'].map(f=>'<button type="button" data-f="'+f+'" class="'+(curFilter===f?'active':'')+'">'+f+'</button>').join('')+'</div>'
-  +(q?'<p style="color:var(--muted)">Search results for \u201C'+esc(curQuery)+'\u201D \u2014 '+matchedNews.length+' article(s) found. <button class="share" onclick="clearSearch()">Clear search</button></p>':'')
-  +'<div class="grid" id="latestGrid">'+(shownNews.map(cardHtml).join('')||'<p class="empty">No news stories match that search.</p>')+'</div>'
-  +(matchedNews.length>12?'<p style="color:var(--muted);font-size:13px">Showing the newest 12 stories \u2014 older stories are in their topic sections below.</p>':'')
-  +'</section>'
-  +'<section><div class="sechead"><h2>Trending News</h2><span>Most-read stories this week, ranked by readers</span></div>'
-  +'<div class="grid">'+trendingPosts().map(cardHtml).join('')+'</div>'
-  +'<p style="color:var(--muted);font-size:13px">Trending is ranked by reader likes and how recent a story is \u2014 new big stories rise to the top.</p></section>'
-  +TOPICS.map(topicSectionHtml).join('')
-  +'<section id="sec-features"><div class="sechead"><h2>Features</h2><span>Lists, guides and explainers</span></div>'
-  +'<div class="grid">'+(shownFeats.map(cardHtml).join('')||'<p class="empty">No features match that search.</p>')+'</div></section>'
-  +'<section id="sec-facts"><div class="sechead"><h2>Anime Facts</h2><span>Did you know?</span></div>'
-  +'<div class="grid">'+FACT_POSTS.map(cardHtml).join('')+'</div></section>';
+  +(q?'<p style="color:var(--muted)">Search results for \u201C'+esc(curQuery)+'\u201D \u2014 '+feedPool.length+' article(s) found. <button class="share" onclick="clearSearch()">Clear search</button></p>':'')
+  +'<div id="latestFeed">'+(shownFeed.map(rowHtml).join('')||'<p class="empty">No news stories match that search.</p>')+'</div>'
+  +(feedLeft>0?'<div class="seemore-wrap"><button type="button" class="seemore-btn" onclick="latestMore()">See More Stories</button>'
+    +'<div class="seemore-count">'+shownFeed.length+' stories shown · '+feedLeft+' more in the archive</div></div>':'')
+  +'</div>'
+  +'<aside class="trendpanel"><div class="rail-head"><h2>Trending</h2></div>'
+  +trending.map(trendItemHtml).join('')
+  +'<p style="color:var(--muted);font-size:12.5px;margin:14px 0 0">Ranked by reader likes and how recent a story is.</p></aside>'
+  +'</div></section>'
+  +topicSectionHtml('Anime',heroIds)
+  +topicSectionHtml('Gaming',heroIds)
+  +social
+  +topicSectionHtml('Movie',heroIds)
+  +topicSectionHtml('Manga',heroIds)
+  +topicSectionHtml('Comics',heroIds)
+  +'<section id="sec-features"><div class="sechead2"><h2>Features</h2><span class="sub">The longer reads \u2014 lists, breakdowns, hidden details</span>'
+  +(feats.length>featShown?'<button type="button" class="more-link" onclick="featMore()">More Features →</button>':'')+'</div>'
+  +'<div class="featgrid">'+(shownFeats.map(featCardHtml).join('')||'<p class="empty">No features match that search.</p>')+'</div></section>'
+  +'<section id="sec-facts"><div class="sechead2"><h2>Anime Facts</h2><span class="sub">Things worth knowing</span></div>'
+  +'<div class="factgrid">'+facts.map(factCardHtml).join('')+'</div></section>';
+}
+function privacyHtml(){
+  return '<section><div class="sechead2"><h2>Privacy Policy</h2></div><div class="article-body">'
+  +'<p>AnimeBusters is a small independent blog. This page explains, in plain words, what data the site touches.</p>'
+  +'<h2>Reader accounts</h2><p>If you create an account to comment or like, your email and display name are stored with Supabase, our database provider. Passwords are handled by Supabase Auth and are never visible to us. Comments and likes you post are public on the article page.</p>'
+  +'<h2>Analytics and ads</h2><p>We use Google Analytics to count visits and see which stories readers open, and Google AdSense may show ads. Both use cookies. You can block cookies in your browser and the site will still work.</p>'
+  +'<h2>What we never do</h2><p>We do not sell reader data. We do not host video, streaming, or pirated links. Every story links to its original source.</p>'
+  +'<h2>Contact</h2><p>Questions about your data: <a href="mailto:ayushsingh809026@gmail.com" style="color:var(--red);font-weight:700">ayushsingh809026@gmail.com</a> or message us on Instagram @animebusters.in.</p>'
+  +'</div></section>';
 }
 /* Canonical article URL + share links (WhatsApp / X / copy link).
    The SPA runs on hash routes (#/article/<id>), so share links must use the
@@ -1691,9 +1972,9 @@ function render(){
     const f=$('#cform'); if(f) f.onsubmit=async e=>{e.preventDefault();const t=$('#ctext').value.trim();if(!t)return; try{ await postSbComment(id,t); }catch(err){ alert(err.message); openAuth('signin'); } render();};
     window.scrollTo({top:0}); updateReadProgress(); return;
   }
+  if(h==='#/privacy'){ app.innerHTML=privacyHtml(); window.scrollTo({top:0}); updateReadProgress(); return; }
   if(h==='#/about'){ app.innerHTML=aboutHtml(); window.scrollTo({top:0}); updateReadProgress(); return; }
   app.innerHTML=homeHtml(); bindCards(app);
-  initCarousel();
   /* Filtering must not scroll the page: render() always scrolls to top,
      so remember the scroll position and restore it after the re-render. */
   document.querySelectorAll('.filters button').forEach(b=>b.onclick=()=>{const y=window.scrollY;curFilter=b.dataset.f;render();window.scrollTo(0,y);});
@@ -1718,7 +1999,8 @@ if (sb) { sb.auth.getSession().then(async r=>{ sbSession=r.data.session||null; i
    Supabase CDN script in <head> can add more delay before that. */
 updateAuthUI();
 render();
-Promise.race([loadSupabasePosts(), new Promise(r=>setTimeout(r,4000))]).then(()=>{ sbPostsReady=true; render(); });
+fillFooter();
+Promise.race([loadSupabasePosts(), new Promise(r=>setTimeout(r,4000))]).then(()=>{ sbPostsReady=true; render(); fillFooter(); });
 </script>
 </body>
 </html>
