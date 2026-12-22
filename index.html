@@ -2039,9 +2039,7 @@ function shareLinksHtml(p,sid){
   var u=(sid==='preview') ? location.href : articleUrl(sid);
   var t=p.title||'AnimeBusters';
   var wa='https://wa.me/?text='+encodeURIComponent(t+' '+u);
-  var x='https://twitter.com/intent/tweet?text='+encodeURIComponent(t)+'&url='+encodeURIComponent(u);
   return '<a class="share" href="'+wa+'" target="_blank" rel="noopener">💬 WhatsApp</a>'
-  +'<a class="share" href="'+x+'" target="_blank" rel="noopener">𝕏 Post on X</a>'
   +'<button class="share" onclick="AB_copyLink(\''+u+'\',this)">🔗 Copy link</button>';
 }
 function AB_copyLink(url,btn){
