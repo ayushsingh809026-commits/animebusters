@@ -1,0 +1,29 @@
+name: Remove YouTube and X links from article pages
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  clean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Strip YouTube/X footer links
+        run: |
+          python3 - <<'PY'
+          import pathlib
+          for p in pathlib.Path('article').rglob('index.html'):
+              s = p.read_text(encoding='utf-8', errors='ignore')
+              orig = s
+              s = s.replace('<a href="https://youtube.com/@AnimeBustersIN" target="_blank" rel="noopener">YouTube</a>', '')
+              s = s.replace('<a href="https://x.com/patrioticme07" target="_blank" rel="noopener">X</a>', '')
+              if s != orig:
+                  p.write_text(s, encoding='utf-8')
+          PY
+      - name: Commit changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add article
+          git diff --cached --quiet || git commit -m "Remove YouTube and X links from article pages"
+          git push
