@@ -400,8 +400,6 @@ footer .legalbar b{color:#fff}
 <a href="mailto:ayushsingh809026@gmail.com">Contact us</a>
 <a href="#/privacy">Privacy Policy</a>
 <a href="https://www.instagram.com/animebusters.in" target="_blank" rel="noopener">Instagram</a>
-<a href="https://youtube.com/@AnimeBustersIN" target="_blank" rel="noopener">YouTube</a>
-<a href="https://x.com/patrioticme07" target="_blank" rel="noopener">X</a>
 <a href="#/account">Reader account</a></div>
 </div>
 <div class="legalbar"><span><b>© 2026 AnimeBusters</b></span><span>Every story links to its original source.</span><span id="footCounts"></span></div>
@@ -1622,7 +1620,7 @@ function writeHtml(){
  <button class="btn ghost" id="copyPost" type="button">Copy code</button>
  <pre id="postOut">Fill the form and click “Generate post code”.</pre></div></section>`;
 }
-function aboutHtml(){return `<section><div class="sechead"><h2>About AnimeBusters</h2></div><div class="article-body"><p>AnimeBusters is an anime news and blogging site. Our main job is anime news, features and facts — season announcements, dubs, films, lists and explainers, written in plain English.</p><p>We do not host video, stream episodes, or link to pirated sites. Every story links to its original source.</p><p>Got a tip or a story idea? Leave a comment on any article — you will need a free reader account to comment.</p><p>Follow AnimeBusters on <a href="https://www.instagram.com/animebusters.in" target="_blank" rel="noopener">Instagram @animebusters.in</a>, <a href="https://youtube.com/@AnimeBustersIN" target="_blank" rel="noopener">YouTube @AnimeBustersIN</a> (daily Hindi Shorts) and <a href="https://x.com/patrioticme07" target="_blank" rel="noopener">X</a>.</p></div></section>`;}
+function aboutHtml(){return `<section><div class="sechead"><h2>About AnimeBusters</h2></div><div class="article-body"><p>AnimeBusters is an anime news and blogging site. Our main job is anime news, features and facts — season announcements, dubs, films, lists and explainers, written in plain English.</p><p>We do not host video, stream episodes, or link to pirated sites. Every story links to its original source.</p><p>Got a tip or a story idea? Leave a comment on any article — you will need a free reader account to comment.</p><p>Follow AnimeBusters on <a href="https://www.instagram.com/animebusters.in" target="_blank" rel="noopener">Instagram @animebusters.in</a>.</p></div></section>`;}
 function render(){
  const app=$('#app'); const h=location.hash||'#/';
  document.querySelectorAll('[data-nav]').forEach(b=>b.classList.remove('active'));
@@ -1994,10 +1992,9 @@ function homeHtml(){
   const shownFeats=feats.slice(0,featShown);
   const facts=POSTS.filter(p=>p.category==='Fact');
   const social='<div class="social-strip"><div><h2>The news, before it\u2019s <span>everywhere.</span></h2>'
-    +'<p>Two Instagram posts a day with the full story on the image, a daily Hindi Short on YouTube, plus the blog link in Stories. Follow along between articles.</p></div>'
+    +'<p>Two Instagram posts a day with the full story on the image, plus the blog link in Stories. Follow along between articles.</p></div>'
     +'<div class="soc-btns"><a class="soc-btn" href="https://www.instagram.com/animebusters.in" target="_blank" rel="noopener">Instagram @animebusters.in</a>'
-    +'<a class="soc-btn" href="https://youtube.com/@AnimeBustersIN" target="_blank" rel="noopener">YouTube @AnimeBustersIN</a>'
-    +'<a class="soc-btn ghost" href="https://x.com/patrioticme07" target="_blank" rel="noopener">Follow on X</a></div></div>';
+    +'</div></div>';
   return ''
   +heroHtml
   +seriesStripHtml()
