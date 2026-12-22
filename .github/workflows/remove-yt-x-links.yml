@@ -11,12 +11,13 @@ jobs:
       - name: Strip YouTube/X footer links
         run: |
           python3 - <<'PY'
-          import pathlib
+          import pathlib, re
           for p in pathlib.Path('article').rglob('index.html'):
               s = p.read_text(encoding='utf-8', errors='ignore')
               orig = s
               s = s.replace('<a href="https://youtube.com/@AnimeBustersIN" target="_blank" rel="noopener">YouTube</a>', '')
               s = s.replace('<a href="https://x.com/patrioticme07" target="_blank" rel="noopener">X</a>', '')
+              s = re.sub(r'<a class="share" href="https://twitter\.com/intent/tweet[^>]*>.*?</a>\n?', '', s)
               if s != orig:
                   p.write_text(s, encoding='utf-8')
           PY
