@@ -376,6 +376,36 @@ footer .legalbar b{color:#fff}
 }
 @media(max-width:400px){.rowitem,.trio .compact{grid-template-columns:112px 1fr}.factgrid{grid-template-columns:1fr}}
 
+/* ===== Mobile thin header + hide-on-scroll (<=760px; desktop unchanged) ===== */
+.search-toggle{display:none}
+@media(max-width:760px){
+ html{scroll-padding-top:96px}
+ .topbar{font-size:11px}
+ .topbar .wrap{padding:5px 12px;flex-wrap:nowrap;justify-content:center}
+ .topbar .wrap>span:first-child{display:none}
+ header.mast{transition:transform .28s ease}
+ header.mast .wrap{padding:12px 12px 0;gap:0 4px;align-items:center;flex-wrap:wrap}
+ .logo{order:1;font-size:20px;line-height:1.15;padding:8px 0;margin-right:auto;flex:0 1 auto;min-width:0;text-align:left}
+ .logo small{display:none}
+ #authArea{order:2;gap:5px!important;flex:0 0 auto}
+ #authArea .authbtn{padding:6px 9px;font-size:12px;white-space:nowrap}
+ #authArea .authbtn:not(.primary){border-color:transparent;background:transparent;padding:6px 3px}
+ #authArea .authuser{max-width:118px;padding:3px 9px 3px 3px;font-size:12px;white-space:nowrap;overflow:hidden}
+ #authArea .avatar-sm{width:24px;height:24px;font-size:11px;flex:0 0 auto}
+ .authmenu{top:42px;right:0}
+ .search-toggle{order:3;display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;flex:0 0 auto;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;font-size:15px;cursor:pointer;padding:0}
+ .theme-toggle{order:4;width:36px;height:36px;flex:0 0 auto;padding:0 0 0 8px;overflow:hidden;white-space:nowrap;text-align:left;font-size:14px}
+ header.mast .searchbox{order:5;flex:1 1 100%;display:none;padding:8px 0 6px}
+ header.mast.search-open .searchbox{display:flex}
+ header.mast .searchbox input{flex:1;width:auto;min-width:0;font-size:16px;padding:9px 14px}
+ header.mast .searchbox .btn{padding:9px 16px!important;margin:0!important}
+ nav.mainnav{order:6;flex:1 1 100%;margin:2px -12px 0;padding:0 8px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;border-top:1px solid var(--line);-webkit-overflow-scrolling:touch}
+ nav.mainnav::-webkit-scrollbar{display:none}
+ nav.mainnav button,nav.mainnav a{flex:0 0 auto;padding:7px 10px;font-size:13px;line-height:1.25;white-space:nowrap}
+}
+@media(max-width:380px){.logo{font-size:18px}#authArea .authbtn{font-size:11.5px;padding:6px 7px}#authArea .authbtn:not(.primary){padding:6px 2px}.search-toggle,.theme-toggle{width:34px;height:34px}}
+@media(prefers-reduced-motion:reduce){header.mast{transition:none}}
+
 /* static pages only: nav links styled like the SPA's nav buttons */
 nav.mainnav a{display:inline-block;font-weight:700;font-size:14px;padding:9px 12px;border-bottom:3px solid transparent;color:#222}
 nav.mainnav a:hover{color:var(--red);border-bottom-color:var(--red)}
@@ -395,6 +425,7 @@ a.card{text-decoration:none}
 <header class="mast"><div class="wrap">
 <a class="logo" href="/" aria-label="AnimeBusters — home">Anime<span>Busters</span><small>News • Features • Facts</small></a>
 <nav class="mainnav" aria-label="Main"><a href="/">Home</a><a href="/#sec-latest">News</a><a href="/#sec-features">Features</a><a href="/#sec-facts">Facts</a><a href="/#/about">About</a></nav>
+<button class="search-toggle" id="searchToggle" type="button" aria-label="Search" aria-expanded="false">🔍</button>
 <div class="searchbox"><input id="q" type="search" placeholder="Search articles…" aria-label="Search articles"><button class="btn" id="goSearch" style="margin:0;padding:10px 16px" onclick="location.href='/?q='+encodeURIComponent(document.getElementById('q').value)">Search</button></div>
 <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark mode">🌙 Dark</button>
 </div></header>
@@ -403,7 +434,7 @@ a.card{text-decoration:none}
 <p class="dek">THE ONE PIECE remake has a date, the manga has run since 1999, and Luffy just lost a Death Battle to Naruto.</p>
 <p style="color:var(--muted);font-size:14px">5 stories · newest first · latest 20 December 2026</p></section>
 <div class="grid" style="margin-top:24px"><a class="card" href="/article/110/"><div class="imgwrap"><img src="/one-piece-god-valley-banner.jpg" alt="One Piece Film: God Valley Locks August 6, 2027 — First Teaser Brings Roger, Garp and Rocks Together" loading="lazy" style="object-position:center 40%" onerror="this.style.display='none'"></div><div class="cbody"><span class="kicker">Anime</span><h3>One Piece Film: God Valley Locks August 6, 2027 — First Teaser Brings Roger, Garp and Rocks Together</h3><p>Jump Festa saved its biggest One Piece reveal for the end: ONE PIECE FILM GOD VALLEY opens in Japan on August 6, 2027, with a first teaser and visual. Eiichiro Oda is general producer, and the film dives into the God Valley Incident from 38 years before the story.</p><div class="cmeta"><span>20 December 2026 · 3 min read</span></div></div></a><a class="card" href="/article/36/"><div class="imgwrap"><img src="/the-one-piece-remake-banner.jpg" alt="THE ONE PIECE Finally Has a Date — Feb 4, 2027, and the New Trailer Looks Incredible" loading="lazy" style="object-position:center 0%" onerror="this.style.display='none'"></div><div class="cbody"><span class="kicker">Anime</span><h3>THE ONE PIECE Finally Has a Date — Feb 4, 2027, and the New Trailer Looks Incredible</h3><p>Netflix and WIT Studio just dropped the full trailer for THE ONE PIECE, their remake of the One Piece anime — and locked in February 4, 2027 for all seven episodes at once. The original Japanese cast is back, the English dub has a brand-new crew, and fans are already arguing about Luffy’s new voice.</p><div class="cmeta"><span>3 December 2026 · 4 min read</span></div></div></a><a class="card" href="/article/18/"><div class="imgwrap"><img src="/one-piece.jpg" alt="Most Anticipated Anime of 2027: 17 Titles That Will Own the Year — And 5 That Still Have No Date" loading="lazy" style="object-position:center 30%" onerror="this.style.display='none'"></div><div class="cbody"><span class="kicker">Anime</span><h3>Most Anticipated Anime of 2027: 17 Titles That Will Own the Year — And 5 That Still Have No Date</h3><p>January starts with a bang, October closes with two giants, and in between we get a One Piece remake, a God Valley movie and the Kagurabachi debut. Here is every big title, grouped by when it actually lands — with the undated ones kept honest and separate.</p><div class="cmeta"><span>26 November 2026 · 9 min read</span></div></div></a><a class="card" href="/article/f1/"><div class="imgwrap"><img src="https://media.kitsu.app/anime/12/cover_image/21ecb556255bd46b95aea4779d19789f.jpg" alt="One Piece Started in 1999 — and Is Still Going" loading="lazy" style="object-position:center 30%" onerror="this.style.display='none'"></div><div class="cbody"><span class="kicker">Anime</span><h3>One Piece Started in 1999 — and Is Still Going</h3><p>One Piece first aired in 1999. More than 25 years later it is still one of the most-watched anime in the world.</p><div class="cmeta"><span>23 November 2026 · 3 min read</span></div></div></a><a class="card" href="/article/sb-21a45314-5fdf-40cd-a2fb-1390279d0ce8/"><div class="imgwrap"><img src="https://i.ytimg.com/vi/gAlBLoPni_A/hq720.jpg" alt="Naruto Just Beat Luffy. Yes, Really." loading="lazy" style="object-position:center 30%" onerror="this.style.display='none'"></div><div class="cbody"><span class="kicker">Anime</span><h3>Naruto Just Beat Luffy. Yes, Really.</h3><p>Death Battle finally settled it — Naruto vs Luffy, episode 214. Here's who won, how it happened, and where to watch it.</p><div class="cmeta"><span>23 November 2026 · 3 min read</span></div></div></a></div>
-<section><div class="sechead"><h2>More series</h2><span>Every franchise we cover</span></div><div class="series-strip"><a href="/topic/avengers-doomsday/">Avengers: Doomsday &nbsp;<b>10 stories</b></a><a href="/topic/gta-6/">GTA 6 &nbsp;<b>6 stories</b></a><a href="/topic/demon-slayer/">Demon Slayer &nbsp;<b>4 stories</b></a><a href="/topic/naruto/">Naruto &nbsp;<b>4 stories</b></a><a href="/topic/phantom-blade-zero/">Phantom Blade Zero &nbsp;<b>4 stories</b></a><a href="/topic/resident-evil/">Resident Evil &nbsp;<b>4 stories</b></a><a href="/topic/dragon-ball/">Dragon Ball &nbsp;<b>3 stories</b></a><a href="/topic/kagurabachi/">Kagurabachi &nbsp;<b>3 stories</b></a><a href="/topic/fortnite/">Fortnite &nbsp;<b>2 stories</b></a><a href="/topic/frieren/">Frieren &nbsp;<b>2 stories</b></a><a href="/topic/pokemon/">Pokémon &nbsp;<b>2 stories</b></a><a href="/topic/sonic-the-hedgehog-4/">Sonic the Hedgehog 4 &nbsp;<b>2 stories</b></a></div></section>
+<section><div class="sechead"><h2>More series</h2><span>Every franchise we cover</span></div><div class="series-strip"><a href="/topic/avengers-doomsday/">Avengers: Doomsday &nbsp;<b>14 stories</b></a><a href="/topic/gta-6/">GTA 6 &nbsp;<b>6 stories</b></a><a href="/topic/demon-slayer/">Demon Slayer &nbsp;<b>4 stories</b></a><a href="/topic/naruto/">Naruto &nbsp;<b>4 stories</b></a><a href="/topic/phantom-blade-zero/">Phantom Blade Zero &nbsp;<b>4 stories</b></a><a href="/topic/resident-evil/">Resident Evil &nbsp;<b>4 stories</b></a><a href="/topic/dragon-ball/">Dragon Ball &nbsp;<b>3 stories</b></a><a href="/topic/kagurabachi/">Kagurabachi &nbsp;<b>3 stories</b></a><a href="/topic/fortnite/">Fortnite &nbsp;<b>2 stories</b></a><a href="/topic/frieren/">Frieren &nbsp;<b>2 stories</b></a><a href="/topic/pokemon/">Pokémon &nbsp;<b>2 stories</b></a><a href="/topic/sonic-the-hedgehog-4/">Sonic the Hedgehog 4 &nbsp;<b>2 stories</b></a></div></section>
 <p style="margin-top:28px"><a href="/" style="color:var(--red);font-weight:700">← Back to home</a></p>
 </main>
 <footer><div class="wrap">
@@ -411,5 +442,52 @@ a.card{text-decoration:none}
 <p>© 2026 AnimeBusters · <a href="/#/account">My account</a> · <a href="/">Home</a></p>
 </div></footer>
 <script>(function(){var b=document.getElementById("themeToggle");if(b){var sync=function(){var d=document.documentElement.getAttribute("data-theme")==="dark";b.textContent=d?"☀️ Light":"🌙 Dark";b.setAttribute("aria-label",d?"Switch to light mode":"Switch to dark mode");};sync();b.onclick=function(){var d=document.documentElement.getAttribute("data-theme")==="dark";var next=d?"light":"dark";document.documentElement.setAttribute("data-theme",next);try{localStorage.setItem("ab-theme",next);}catch(e){}sync();};}})();</script>
+<script>
+/* Mobile header: thin bar, hides scrolling down, returns scrolling up.
+   Desktop (>760px) is untouched. Shared verbatim with article/topic pages
+   via the generators, which extract this block from index.html. */
+(function(){
+  var mast=document.querySelector('header.mast'); if(!mast) return;
+  var wrap=mast.querySelector('.wrap');
+  var auth=document.getElementById('authArea');
+  var topWrap=document.querySelector('.topbar .wrap');
+  var toggle=document.getElementById('searchToggle');
+  var input=document.getElementById('q');
+  var go=document.getElementById('goSearch');
+  var mq=window.matchMedia('(max-width:760px)');
+  function placeAuth(){
+    if(!auth||!wrap) return;
+    if(mq.matches){ if(auth.parentNode!==wrap) wrap.appendChild(auth); }
+    else if(topWrap&&auth.parentNode!==topWrap){ topWrap.appendChild(auth); }
+  }
+  function setSearch(open){
+    mast.classList.toggle('search-open',!!open);
+    if(toggle) toggle.setAttribute('aria-expanded',open?'true':'false');
+    if(open){ mast.classList.remove('mast-hidden'); if(input) setTimeout(function(){input.focus();},30); }
+  }
+  placeAuth();
+  if(toggle) toggle.addEventListener('click',function(){ setSearch(!mast.classList.contains('search-open')); });
+  if(go) go.addEventListener('click',function(){ if(mq.matches) setSearch(false); });
+  if(input) input.addEventListener('keydown',function(e){
+    if(e.key==='Escape'){ setSearch(false); if(toggle) toggle.focus(); }
+    else if(e.key==='Enter'&&mq.matches){ setSearch(false); }
+  });
+  var lastY=Math.max(0,window.scrollY||0), ticking=false;
+  function onScroll(){
+    ticking=false;
+    var y=Math.max(0,window.scrollY||0), dy=y-lastY;
+    if(!mq.matches||y<=90||mast.classList.contains('search-open')||(input&&document.activeElement===input)){
+      mast.classList.remove('mast-hidden');
+    }else if(dy>6){ mast.classList.add('mast-hidden'); }
+    else if(dy<-6){ mast.classList.remove('mast-hidden'); }
+    if(Math.abs(dy)>6||y<=90) lastY=y;
+  }
+  window.addEventListener('scroll',function(){
+    if(!ticking){ ticking=true; window.requestAnimationFrame(onScroll); }
+  },{passive:true});
+  function onMq(){ placeAuth(); if(!mq.matches){ mast.classList.remove('mast-hidden'); setSearch(false); } lastY=Math.max(0,window.scrollY||0); }
+  if(mq.addEventListener) mq.addEventListener('change',onMq); else if(mq.addListener) mq.addListener(onMq);
+})();
+</script>
 </body>
 </html>
