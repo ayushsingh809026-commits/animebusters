@@ -366,6 +366,36 @@ footer .legalbar b{color:#fff}
 }
 @media(max-width:400px){.rowitem,.trio .compact{grid-template-columns:112px 1fr}.factgrid{grid-template-columns:1fr}}
 
+/* ===== Mobile thin header + hide-on-scroll (<=760px; desktop unchanged) ===== */
+.search-toggle{display:none}
+@media(max-width:760px){
+ html{scroll-padding-top:96px}
+ .topbar{font-size:11px}
+ .topbar .wrap{padding:5px 12px;flex-wrap:nowrap;justify-content:center}
+ .topbar .wrap>span:first-child{display:none}
+ header.mast{transition:transform .28s ease}
+ header.mast .wrap{padding:12px 12px 0;gap:0 4px;align-items:center;flex-wrap:wrap}
+ .logo{order:1;font-size:20px;line-height:1.15;padding:8px 0;margin-right:auto;flex:0 1 auto;min-width:0;text-align:left}
+ .logo small{display:none}
+ #authArea{order:2;gap:5px!important;flex:0 0 auto}
+ #authArea .authbtn{padding:6px 9px;font-size:12px;white-space:nowrap}
+ #authArea .authbtn:not(.primary){border-color:transparent;background:transparent;padding:6px 3px}
+ #authArea .authuser{max-width:118px;padding:3px 9px 3px 3px;font-size:12px;white-space:nowrap;overflow:hidden}
+ #authArea .avatar-sm{width:24px;height:24px;font-size:11px;flex:0 0 auto}
+ .authmenu{top:42px;right:0}
+ .search-toggle{order:3;display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;flex:0 0 auto;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;font-size:15px;cursor:pointer;padding:0}
+ .theme-toggle{order:4;width:36px;height:36px;flex:0 0 auto;padding:0 0 0 8px;overflow:hidden;white-space:nowrap;text-align:left;font-size:14px}
+ header.mast .searchbox{order:5;flex:1 1 100%;display:none;padding:8px 0 6px}
+ header.mast.search-open .searchbox{display:flex}
+ header.mast .searchbox input{flex:1;width:auto;min-width:0;font-size:16px;padding:9px 14px}
+ header.mast .searchbox .btn{padding:9px 16px!important;margin:0!important}
+ nav.mainnav{order:6;flex:1 1 100%;margin:2px -12px 0;padding:0 8px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;border-top:1px solid var(--line);-webkit-overflow-scrolling:touch}
+ nav.mainnav::-webkit-scrollbar{display:none}
+ nav.mainnav button,nav.mainnav a{flex:0 0 auto;padding:7px 10px;font-size:13px;line-height:1.25;white-space:nowrap}
+}
+@media(max-width:380px){.logo{font-size:18px}#authArea .authbtn{font-size:11.5px;padding:6px 7px}#authArea .authbtn:not(.primary){padding:6px 2px}.search-toggle,.theme-toggle{width:34px;height:34px}}
+@media(prefers-reduced-motion:reduce){header.mast{transition:none}}
+
 /* static article pages only: nav links styled like the SPA's nav buttons */
 nav.mainnav a{display:inline-block;font-weight:700;font-size:14px;padding:9px 12px;border-bottom:3px solid transparent;color:var(--ink)}
 nav.mainnav a:hover{color:var(--red);border-bottom-color:var(--red)}
@@ -387,6 +417,7 @@ a.card{text-decoration:none}
 <header class="mast"><div class="wrap">
 <a class="logo" href="/" aria-label="AnimeBusters — home">Anime<span>Busters</span><small>News • Features • Facts</small></a>
 <nav class="mainnav" aria-label="Main"><a href="/">Home</a><a href="/#sec-latest">News</a><a href="/#sec-features">Features</a><a href="/#sec-facts">Facts</a><a href="/#/about">About</a></nav>
+<button class="search-toggle" id="searchToggle" type="button" aria-label="Search" aria-expanded="false">🔍</button>
 <div class="searchbox"><input id="q" type="search" placeholder="Search articles…" aria-label="Search articles"><button class="btn" id="goSearch" style="margin:0;padding:10px 16px" onclick="location.href='/?q='+encodeURIComponent(document.getElementById('q').value)">Search</button></div>
 <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark mode">🌙 Dark</button>
 </div></header>
@@ -480,6 +511,53 @@ document.getElementById("shareBtn").onclick=function(){ var btn=this, u=location
 (function(){ var b=document.getElementById("themeToggle"); if(b){ var sync=function(){ var d=document.documentElement.getAttribute("data-theme")==="dark"; b.textContent=d?"☀️ Light":"🌙 Dark"; b.setAttribute("aria-label",d?"Switch to light mode":"Switch to dark mode"); }; sync(); b.onclick=function(){ var d=document.documentElement.getAttribute("data-theme")==="dark"; var next=d?"light":"dark"; document.documentElement.setAttribute("data-theme",next); try{localStorage.setItem("ab-theme",next);}catch(e){} sync(); }; } var bar=document.getElementById("readProgress"); function upd(){ if(!bar) return; bar.style.display="block"; var h=document.documentElement; var max=h.scrollHeight-h.clientHeight; bar.style.width=(max>0?(h.scrollTop/max*100):100)+"%"; } window.addEventListener("scroll",upd,{passive:true}); upd(); })();
 document.getElementById("likeBtn").onclick=function(){ AB_toggleLike(); };
 if(sb){ sb.auth.getSession().then(function(r){ session=r.data.session||null; if(session) upsertProfile(); refreshAll(); recordView(); }); sb.auth.onAuthStateChange(function(ev,s){ session=s; if(s) upsertProfile(); refreshAll(); }); } else { refreshAll(); }
+})();
+</script>
+<script>
+/* Mobile header: thin bar, hides scrolling down, returns scrolling up.
+   Desktop (>760px) is untouched. Shared verbatim with article/topic pages
+   via the generators, which extract this block from index.html. */
+(function(){
+  var mast=document.querySelector('header.mast'); if(!mast) return;
+  var wrap=mast.querySelector('.wrap');
+  var auth=document.getElementById('authArea');
+  var topWrap=document.querySelector('.topbar .wrap');
+  var toggle=document.getElementById('searchToggle');
+  var input=document.getElementById('q');
+  var go=document.getElementById('goSearch');
+  var mq=window.matchMedia('(max-width:760px)');
+  function placeAuth(){
+    if(!auth||!wrap) return;
+    if(mq.matches){ if(auth.parentNode!==wrap) wrap.appendChild(auth); }
+    else if(topWrap&&auth.parentNode!==topWrap){ topWrap.appendChild(auth); }
+  }
+  function setSearch(open){
+    mast.classList.toggle('search-open',!!open);
+    if(toggle) toggle.setAttribute('aria-expanded',open?'true':'false');
+    if(open){ mast.classList.remove('mast-hidden'); if(input) setTimeout(function(){input.focus();},30); }
+  }
+  placeAuth();
+  if(toggle) toggle.addEventListener('click',function(){ setSearch(!mast.classList.contains('search-open')); });
+  if(go) go.addEventListener('click',function(){ if(mq.matches) setSearch(false); });
+  if(input) input.addEventListener('keydown',function(e){
+    if(e.key==='Escape'){ setSearch(false); if(toggle) toggle.focus(); }
+    else if(e.key==='Enter'&&mq.matches){ setSearch(false); }
+  });
+  var lastY=Math.max(0,window.scrollY||0), ticking=false;
+  function onScroll(){
+    ticking=false;
+    var y=Math.max(0,window.scrollY||0), dy=y-lastY;
+    if(!mq.matches||y<=90||mast.classList.contains('search-open')||(input&&document.activeElement===input)){
+      mast.classList.remove('mast-hidden');
+    }else if(dy>6){ mast.classList.add('mast-hidden'); }
+    else if(dy<-6){ mast.classList.remove('mast-hidden'); }
+    if(Math.abs(dy)>6||y<=90) lastY=y;
+  }
+  window.addEventListener('scroll',function(){
+    if(!ticking){ ticking=true; window.requestAnimationFrame(onScroll); }
+  },{passive:true});
+  function onMq(){ placeAuth(); if(!mq.matches){ mast.classList.remove('mast-hidden'); setSearch(false); } lastY=Math.max(0,window.scrollY||0); }
+  if(mq.addEventListener) mq.addEventListener('change',onMq); else if(mq.addListener) mq.addListener(onMq);
 })();
 </script>
 </body>
