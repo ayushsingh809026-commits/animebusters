@@ -34,7 +34,7 @@
    (ab-theme); with no saved choice the OS preference wins. */
 [data-theme="dark"]{--red:#ff4d5e;--ink:#f0eeea;--muted:#a9a7ae;--line:#2b2b31;--bg:#141416;--soft:#1d1d21;--gold:#d19a2e}
 [data-theme="dark"] header.mast{background:var(--bg);border-bottom-color:var(--ink)}
-[data-theme="dark"] .logo,[data-theme="dark"] nav.mainnav button,[data-theme="dark"] .byline b,[data-theme="dark"] .pull{color:var(--ink)}
+[data-theme="dark"] .logo,[data-theme="dark"] nav.mainnav button,[data-theme="dark"] nav.mainnav a,[data-theme="dark"] .byline b,[data-theme="dark"] .pull{color:var(--ink)}
 [data-theme="dark"] .searchbox input,[data-theme="dark"] .comments input,[data-theme="dark"] .comments textarea,[data-theme="dark"] .postform input,[data-theme="dark"] .postform select,[data-theme="dark"] .postform textarea,[data-theme="dark"] .authmodal input,[data-theme="dark"] .acct-card input{background:#1d1d21;color:var(--ink);border-color:var(--line)}
 [data-theme="dark"] .card,[data-theme="dark"] .authmodal,[data-theme="dark"] .authmenu,[data-theme="dark"] .authuser,[data-theme="dark"] .authbtn,[data-theme="dark"] .googlebtn,[data-theme="dark"] .filters button,[data-theme="dark"] .like,[data-theme="dark"] .share,[data-theme="dark"] .btn.ghost,[data-theme="dark"] .authmodal .tabs button{background:var(--soft);color:var(--ink);border-color:var(--line)}
 [data-theme="dark"] .filters button.active,[data-theme="dark"] .authmodal .tabs button.active{background:var(--ink);color:var(--bg);border-color:var(--ink)}
@@ -66,6 +66,8 @@ header.mast .wrap{max-width:1180px;margin:0 auto;padding:16px 20px 12px;display:
 nav.mainnav{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
 nav.mainnav button{border:0;background:none;font:inherit;font-weight:700;font-size:14px;padding:9px 12px;cursor:pointer;border-bottom:3px solid transparent;color:#222}
 nav.mainnav button:hover,nav.mainnav button.active{color:var(--red);border-bottom-color:var(--red)}
+nav.mainnav a{font-weight:700;font-size:14px;padding:9px 12px;border-bottom:3px solid transparent;color:#222}
+nav.mainnav a:hover{color:var(--red);border-bottom-color:var(--red)}
 .searchbox{display:flex;gap:8px;align-items:center}
 .searchbox input{padding:10px 12px;border:1px solid #d8d5cf;border-radius:999px;font:inherit;font-size:14px;width:210px;outline:none}
 .searchbox input:focus{border-color:var(--red);box-shadow:0 0 0 3px rgba(225,29,46,.12)}
@@ -382,7 +384,7 @@ footer .legalbar b{color:#fff}
 <button data-nav="news">News</button>
 <button data-nav="features">Features</button>
 <button data-nav="facts">Facts</button>
-<button data-nav="about">About</button>
+<a href="/about/">About</a>
 </nav>
 <button class="search-toggle" id="searchToggle" type="button" aria-label="Search" aria-expanded="false">🔍</button>
 <div class="searchbox"><input id="q" type="search" placeholder="Search articles…" aria-label="Search articles"><button class="btn" id="goSearch" style="margin:0;padding:10px 16px">Search</button></div>
@@ -427,9 +429,9 @@ footer .legalbar b{color:#fff}
 <button type="button" onclick="goSection('sec-facts')">Anime Facts</button></div>
 <div class="flinks"><h4>Series</h4><span id="footSeries"></span></div>
 <div class="flinks"><h4>AnimeBusters</h4>
-<a href="#/about">About us</a>
-<a href="mailto:ayushsingh809026@gmail.com">Contact us</a>
-<a href="#/privacy">Privacy Policy</a>
+<a href="/about/">About us</a>
+<a href="/contact/">Contact us</a>
+<a href="/privacy/">Privacy Policy</a>
 <a href="https://www.instagram.com/animebusters.in" target="_blank" rel="noopener">Instagram</a>
 <a href="#/account">Reader account</a></div>
 </div>
@@ -1752,7 +1754,7 @@ function render(){
    const f=$('#cform'); if(f) f.onsubmit=e=>{e.preventDefault();const t=$('#ctext').value.trim();if(!t)return;openAuth('signin');};
    window.scrollTo({top:0}); return;}
  if(h==='#/write'){app.innerHTML=writeHtml();bindWrite();window.scrollTo({top:0});return;}
- if(h==='#/about'){app.innerHTML=aboutHtml();window.scrollTo({top:0});return;}
+ if(h==='#/about'){location.replace('/about/');return;}
  app.innerHTML=homeHtml();bindCards(app);
  const hero=$('#hero'); if(hero) hero.onclick=e=>{if(e.target.closest('button'))return;location.href='/article/'+POSTS[0].id+'/';};
  document.querySelectorAll('.filters button').forEach(b=>b.onclick=()=>{curFilter=b.dataset.f;render();});
@@ -1785,7 +1787,7 @@ document.querySelectorAll('[data-nav]').forEach(b=>b.onclick=()=>{
  document.querySelectorAll('[data-nav]').forEach(x=>x.classList.remove('active'));b.classList.add('active');
  const n=b.dataset.nav;
  if(n==='home') goHome();
- else if(n==='about'){location.hash='#/about';render();}
+ else if(n==='about'){location.href='/about/';}
  else if(n==='news'){goHome();setTimeout(()=>{const s=document.getElementById('sec-latest');s&&s.scrollIntoView({behavior:'smooth'});},80);}
  else if(n==='features'){goHome();setTimeout(()=>{const s=document.getElementById('sec-features');s&&s.scrollIntoView({behavior:'smooth'});},80);}
  else if(n==='facts'){goHome();setTimeout(()=>{const s=document.getElementById('sec-facts');s&&s.scrollIntoView({behavior:'smooth'});},80);}
@@ -2198,7 +2200,7 @@ function privacyHtml(){
   +'<h2>Reader accounts</h2><p>If you create an account to comment or like, your email and display name are stored with Supabase, our database provider. Passwords are handled by Supabase Auth and are never visible to us. Comments and likes you post are public on the article page.</p>'
   +'<h2>Analytics and ads</h2><p>We use Google Analytics to count visits and see which stories readers open, and Google AdSense may show ads. Both use cookies. You can block cookies in your browser and the site will still work.</p>'
   +'<h2>What we never do</h2><p>We do not sell reader data. We do not host video, streaming, or pirated links. Every story links to its original source.</p>'
-  +'<h2>Contact</h2><p>Questions about your data: <a href="mailto:ayushsingh809026@gmail.com" style="color:var(--red);font-weight:700">ayushsingh809026@gmail.com</a> or message us on Instagram @animebusters.in.</p>'
+  +'<h2>Contact</h2><p>Questions about your data: see our <a href="/contact/" style="color:var(--red);font-weight:700">Contact page</a> or message us on Instagram @animebusters.in.</p>'
   +'</div></section>';
 }
 /* Canonical article URL + share links (WhatsApp / X / copy link).
@@ -2315,8 +2317,8 @@ function render(){
     const f=$('#cform'); if(f) f.onsubmit=async e=>{e.preventDefault();const t=$('#ctext').value.trim();if(!t)return; try{ await postSbComment(id,t); }catch(err){ alert(err.message); openAuth('signin'); } render();};
     window.scrollTo({top:0}); updateReadProgress(); return;
   }
-  if(h==='#/privacy'){ app.innerHTML=privacyHtml(); window.scrollTo({top:0}); updateReadProgress(); return; }
-  if(h==='#/about'){ app.innerHTML=aboutHtml(); window.scrollTo({top:0}); updateReadProgress(); return; }
+  if(h==='#/privacy'){ location.replace('/privacy/'); return; }
+  if(h==='#/about'){ location.replace('/about/'); return; }
   app.innerHTML=homeHtml(); bindCards(app);
   /* Filtering must not scroll the page: render() always scrolls to top,
      so remember the scroll position and restore it after the re-render. */
