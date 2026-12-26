@@ -58,6 +58,9 @@ const FRANCHISES = [
   { tag: 'Sonic the Hedgehog 4', name: 'Sonic the Hedgehog 4',
     desc: 'Every AnimeBusters story about Sonic the Hedgehog 4 \u2014 news, trailers, release dates and facts, newest first.',
     blurb: 'Amy Rose and Metal Sonic are in, Robotnik is somehow back from the dead, and the film is the series\u2019 first in IMAX.' },
+  { tag: 'Kagurabachi', name: 'Kagurabachi',
+    desc: 'Every AnimeBusters story about Kagurabachi \u2014 news, trailers, release dates and facts, newest first.',
+    blurb: 'The most anticipated anime of spring 2027 finally has a date \u2014 reportedly April 3 \u2014 and a manga that went from internet joke to 4.5 million copies.' },
 ];
 
 // Tag aliases: a post tagged with the alias counts toward the hub.
