@@ -150,6 +150,7 @@ function pageHtml(page) {
     + footerHtml()
     + '<script>\n' + PAGE_JS + '\n</script>\n'
     + '<script>' + HEADER_JS + '</script>\n'
+    + '<script src="/chatbot.js" defer></script>\n'
     + '</body>\n</html>\n';
 }
 
@@ -239,6 +240,8 @@ const PAGES = [
 <li>To reply to messages, fix corrections, and handle copyright or data requests.</li>
 </ul>
 <p>We do not sell reader data. We do not host video, streaming, or pirated links, and we never ask for your password or payment details by email or message.</p>
+<h2>Ask AI chat</h2>
+<p>The <strong>Ask AI</strong> chat answers questions using AnimeBusters articles and site information only, and needs no account. When the AI answering service is enabled, your question and the matching article excerpts are sent to Google Gemini to generate the answer; please do not type personal information into the chat.</p>
 <h2>Third parties</h2>
 <p>The third-party services involved in running AnimeBusters are: <strong>Google</strong> (Analytics, AdSense advertising, Fonts, and Google sign-in if you choose it), <strong>Supabase</strong> (reader accounts, comments, likes and view counts), and <strong>GitHub Pages</strong> (website hosting). Each handles data under its own privacy policy. If you follow a link from AnimeBusters to another site — a source article, a streaming platform, or our Instagram page — that site's privacy policy applies there.</p>
 <h2>Children's privacy</h2>

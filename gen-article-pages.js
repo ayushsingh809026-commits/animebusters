@@ -436,6 +436,7 @@ function pageHtml(p, all) {
     + AUTH_MODAL + '\n'
     + '<script>\n' + staticClientJs(id) + '\n</script>\n'
     + '<script>' + HEADER_JS + '</script>\n'
+    + '<script src="/chatbot.js" defer></script>\n'
     + '</body>\n</html>\n';
 }
 

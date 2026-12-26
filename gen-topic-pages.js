@@ -217,6 +217,7 @@ function hubPageHtml(hub, allHubs) {
     + '</div></footer>\n'
     + '<script>(function(){var b=document.getElementById("themeToggle");if(b){var sync=function(){var d=document.documentElement.getAttribute("data-theme")==="dark";b.textContent=d?"☀️ Light":"🌙 Dark";b.setAttribute("aria-label",d?"Switch to light mode":"Switch to dark mode");};sync();b.onclick=function(){var d=document.documentElement.getAttribute("data-theme")==="dark";var next=d?"light":"dark";document.documentElement.setAttribute("data-theme",next);try{localStorage.setItem("ab-theme",next);}catch(e){}sync();};}})();</script>\n'
     + '<script>' + HEADER_JS + '</script>\n'
+    + '<script src="/chatbot.js" defer></script>\n'
     + '</body>\n</html>\n';
 }
 

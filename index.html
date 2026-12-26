@@ -2423,5 +2423,6 @@ render();
 fillFooter();
 Promise.race([loadSupabasePosts(), new Promise(r=>setTimeout(r,4000))]).then(()=>{ sbPostsReady=true; render(); fillFooter(); });
 </script>
+<script src="/chatbot.js" defer></script>
 </body>
 </html>
