@@ -13,7 +13,7 @@
     window.__abChatLoaded = true;
   }
 
-  var AB_CHAT_ENDPOINT = ''; // e.g. 'https://yvcmaswrstjsxhveevir.supabase.co/functions/v1/ab-chat'
+  var AB_CHAT_ENDPOINT = 'https://yvcmaswrstjsxhveevir.supabase.co/functions/v1/ab-chat';
   var DATA_URL = '/chatbot-data.json';
   var SCORE_THRESHOLD = 3.0;
 
