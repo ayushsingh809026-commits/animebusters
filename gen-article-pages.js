@@ -375,6 +375,7 @@ function pageHtml(p, all) {
     + '<title>' + esc(title) + ' | AnimeBusters</title>\n'
     + '<meta name="description" content="' + esc(desc) + '">\n'
     + '<link rel="canonical" href="' + url + '">\n'
+    + '<link rel="icon" href="/favicon.ico" sizes="any">\n<link rel="icon" type="image/png" href="/favicon.png">\n<link rel="apple-touch-icon" href="/apple-touch-icon.png">\n'
     + '<meta property="og:type" content="article">\n'
     + '<meta property="og:site_name" content="AnimeBusters">\n'
     + '<meta property="og:title" content="' + esc(title) + '">\n'

@@ -127,6 +127,7 @@ function pageHtml(page) {
     + '<title>' + esc(page.title) + '</title>\n'
     + '<meta name="description" content="' + esc(page.description) + '">\n'
     + '<link rel="canonical" href="' + url + '">\n'
+    + '<link rel="icon" href="/favicon.ico" sizes="any">\n<link rel="icon" type="image/png" href="/favicon.png">\n<link rel="apple-touch-icon" href="/apple-touch-icon.png">\n'
     + '<meta property="og:type" content="website">\n'
     + '<meta property="og:site_name" content="AnimeBusters">\n'
     + '<meta property="og:title" content="' + esc(page.title) + '">\n'
