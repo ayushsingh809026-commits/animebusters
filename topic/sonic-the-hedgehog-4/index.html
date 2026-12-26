@@ -62,7 +62,7 @@
    (ab-theme); with no saved choice the OS preference wins. */
 [data-theme="dark"]{--red:#ff4d5e;--ink:#f0eeea;--muted:#a9a7ae;--line:#2b2b31;--bg:#141416;--soft:#1d1d21;--gold:#d19a2e}
 [data-theme="dark"] header.mast{background:var(--bg);border-bottom-color:var(--ink)}
-[data-theme="dark"] .logo,[data-theme="dark"] nav.mainnav button,[data-theme="dark"] .byline b,[data-theme="dark"] .pull{color:var(--ink)}
+[data-theme="dark"] .logo,[data-theme="dark"] nav.mainnav button,[data-theme="dark"] nav.mainnav a,[data-theme="dark"] .byline b,[data-theme="dark"] .pull{color:var(--ink)}
 [data-theme="dark"] .searchbox input,[data-theme="dark"] .comments input,[data-theme="dark"] .comments textarea,[data-theme="dark"] .postform input,[data-theme="dark"] .postform select,[data-theme="dark"] .postform textarea,[data-theme="dark"] .authmodal input,[data-theme="dark"] .acct-card input{background:#1d1d21;color:var(--ink);border-color:var(--line)}
 [data-theme="dark"] .card,[data-theme="dark"] .authmodal,[data-theme="dark"] .authmenu,[data-theme="dark"] .authuser,[data-theme="dark"] .authbtn,[data-theme="dark"] .googlebtn,[data-theme="dark"] .filters button,[data-theme="dark"] .like,[data-theme="dark"] .share,[data-theme="dark"] .btn.ghost,[data-theme="dark"] .authmodal .tabs button{background:var(--soft);color:var(--ink);border-color:var(--line)}
 [data-theme="dark"] .filters button.active,[data-theme="dark"] .authmodal .tabs button.active{background:var(--ink);color:var(--bg);border-color:var(--ink)}
@@ -94,6 +94,8 @@ header.mast .wrap{max-width:1180px;margin:0 auto;padding:16px 20px 12px;display:
 nav.mainnav{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
 nav.mainnav button{border:0;background:none;font:inherit;font-weight:700;font-size:14px;padding:9px 12px;cursor:pointer;border-bottom:3px solid transparent;color:#222}
 nav.mainnav button:hover,nav.mainnav button.active{color:var(--red);border-bottom-color:var(--red)}
+nav.mainnav a{font-weight:700;font-size:14px;padding:9px 12px;border-bottom:3px solid transparent;color:#222}
+nav.mainnav a:hover{color:var(--red);border-bottom-color:var(--red)}
 .searchbox{display:flex;gap:8px;align-items:center}
 .searchbox input{padding:10px 12px;border:1px solid #d8d5cf;border-radius:999px;font:inherit;font-size:14px;width:210px;outline:none}
 .searchbox input:focus{border-color:var(--red);box-shadow:0 0 0 3px rgba(225,29,46,.12)}
@@ -406,7 +408,7 @@ a.card{text-decoration:none}
 <div class="topbar"><div class="wrap"><span><b>ANIMEBUSTERS</b> &nbsp;Anime news, features &amp; facts</span><span>9 December 2026</span></div></div>
 <header class="mast"><div class="wrap">
 <a class="logo" href="/" aria-label="AnimeBusters — home">Anime<span>Busters</span><small>News • Features • Facts</small></a>
-<nav class="mainnav" aria-label="Main"><a href="/">Home</a><a href="/#sec-latest">News</a><a href="/#sec-features">Features</a><a href="/#sec-facts">Facts</a><a href="/#/about">About</a></nav>
+<nav class="mainnav" aria-label="Main"><a href="/">Home</a><a href="/#sec-latest">News</a><a href="/#sec-features">Features</a><a href="/#sec-facts">Facts</a><a href="/about/">About</a></nav>
 <button class="search-toggle" id="searchToggle" type="button" aria-label="Search" aria-expanded="false">🔍</button>
 <div class="searchbox"><input id="q" type="search" placeholder="Search articles…" aria-label="Search articles"><button class="btn" id="goSearch" style="margin:0;padding:10px 16px" onclick="location.href='/?q='+encodeURIComponent(document.getElementById('q').value)">Search</button></div>
 <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark mode">🌙 Dark</button>
@@ -421,7 +423,7 @@ a.card{text-decoration:none}
 </main>
 <footer><div class="wrap">
 <p><b style="color:#111">AnimeBusters</b> — anime news, blogging and facts. Articles are written in our own words, with a link to the original source in every story. No video, no streaming, no pirated links.</p>
-<p>© 2026 AnimeBusters · <a href="/#/account">My account</a> · <a href="/">Home</a></p>
+<p>© 2026 AnimeBusters · <a href="/about/">About us</a> · <a href="/contact/">Contact us</a> · <a href="/privacy/">Privacy Policy</a> · <a href="https://www.instagram.com/animebusters.in" target="_blank" rel="noopener">Instagram</a> · <a href="/#/account">My account</a> · <a href="/">Home</a></p>
 </div></footer>
 <script>(function(){var b=document.getElementById("themeToggle");if(b){var sync=function(){var d=document.documentElement.getAttribute("data-theme")==="dark";b.textContent=d?"☀️ Light":"🌙 Dark";b.setAttribute("aria-label",d?"Switch to light mode":"Switch to dark mode");};sync();b.onclick=function(){var d=document.documentElement.getAttribute("data-theme")==="dark";var next=d?"light":"dark";document.documentElement.setAttribute("data-theme",next);try{localStorage.setItem("ab-theme",next);}catch(e){}sync();};}})();</script>
 <script>
