@@ -112,6 +112,15 @@
     return best ? best[1].answer : null;
   }
   function retrieve(data, question) {
+    var ql = question.toLowerCase();
+    if (/(how many|total|number of|count).*(blog|post|article|stor)/.test(ql) || /(blog|post|article).*(total|count)/.test(ql)) {
+      return { type: 'site', text: 'AnimeBusters currently has ' + data.posts.length + ' articles published on the site, covering anime, gaming, manga, comics and movies. New stories are added regularly — the latest are always on the homepage: https://animebusters.dpdns.org/', results: [] };
+    }
+    if (/(latest|newest|most recent).*(blog|post|article|stor)/.test(ql)) {
+      var sorted = data.posts.slice().sort(function (a, b) { return String(b.date).localeCompare(String(a.date)); });
+      var top3 = sorted.slice(0, 3).map(function (p) { return p.title + ' (' + p.url + ')'; }).join('; ');
+      return { type: 'site', text: 'The most recent AnimeBusters articles are: ' + top3, results: [] };
+    }
     var site = siteAnswer(data.intents, question);
     if (site) return { type: 'site', text: site, results: [] };
     if (!INDEX) INDEX = buildIndex(data.posts);
