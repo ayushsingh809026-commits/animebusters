@@ -113,6 +113,22 @@
   }
   function retrieve(data, question) {
     var ql = question.toLowerCase();
+    var calc = ql.replace(/^(what is|what's|calculate|compute|solve)\s+/, '').replace(/[?=]+\s*$/, '').trim();
+    if (/^[0-9+\-*/().\s%]+$/.test(calc) && /[+\-*/%]/.test(calc) && /\d/.test(calc)) {
+      try {
+        var val = Function('"use strict"; return (' + calc + ')')();
+        if (typeof val === 'number' && isFinite(val)) {
+          var shown = Math.round(val * 1e10) / 1e10;
+          return { type: 'site', text: calc.replace(/\s+/g, ' ') + ' = ' + shown, results: [] };
+        }
+      } catch (e) { /* fall through */ }
+    }
+    var catMatch = ql.match(/how many (anime|gaming|movie|manga|comics) (blog|post|article|stor)/);
+    if (catMatch) {
+      var cat = catMatch[1];
+      var n = data.posts.filter(function (p) { return (p.tags || []).join(' ').toLowerCase().indexOf(cat) > -1; }).length;
+      return { type: 'site', text: 'AnimeBusters currently has ' + n + ' ' + cat + ' articles, out of ' + data.posts.length + ' total articles on the site.', results: [] };
+    }
     if (/(how many|total|number of|count).*(blog|post|article|stor)/.test(ql) || /(blog|post|article).*(total|count)/.test(ql)) {
       return { type: 'site', text: 'AnimeBusters currently has ' + data.posts.length + ' articles published on the site, covering anime, gaming, manga, comics and movies. New stories are added regularly — the latest are always on the homepage: https://animebusters.dpdns.org/', results: [] };
     }
